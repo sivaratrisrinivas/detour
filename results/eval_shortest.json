@@ -1,0 +1,105 @@
+{
+ "shortest": {
+  "all": {
+   "n": 500,
+   "valid": 0.892,
+   "ratio_median": 1.0,
+   "within15": 0.98,
+   "seed_valid": 0.884,
+   "seeds_distinct": 2.98,
+   "n_multi": 423,
+   "held_early": 2.31,
+   "held_final": 1.51,
+   "reasons": {
+    "ok": 446,
+    "broken": 31,
+    "off_street": 16,
+    "endpoint_missing": 7
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.9,
+   "ratio_median": 1.0,
+   "within15": 0.944,
+   "seed_valid": 0.904,
+   "seeds_distinct": 2.79,
+   "n_multi": 87,
+   "held_early": 2.62,
+   "held_final": 1.82,
+   "reasons": {
+    "ok": 90,
+    "broken": 3,
+    "endpoint_missing": 3,
+    "off_street": 4
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.86,
+   "ratio_median": 1.009,
+   "within15": 0.965,
+   "seed_valid": 0.844,
+   "seeds_distinct": 3.38,
+   "n_multi": 90,
+   "held_early": 2.14,
+   "held_final": 1.24,
+   "reasons": {
+    "ok": 86,
+    "off_street": 4,
+    "broken": 9,
+    "endpoint_missing": 1
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.81,
+   "ratio_median": 1.018,
+   "within15": 1.0,
+   "seed_valid": 0.81,
+   "seeds_distinct": 3.67,
+   "n_multi": 93,
+   "held_early": 2.03,
+   "held_final": 1.12,
+   "reasons": {
+    "ok": 81,
+    "broken": 13,
+    "off_street": 5,
+    "endpoint_missing": 1
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 0.93,
+   "ratio_median": 1.0,
+   "within15": 0.989,
+   "seed_valid": 0.927,
+   "seeds_distinct": 2.65,
+   "n_multi": 76,
+   "held_early": 2.51,
+   "held_final": 1.78,
+   "reasons": {
+    "ok": 93,
+    "broken": 3,
+    "off_street": 2,
+    "endpoint_missing": 2
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 0.96,
+   "ratio_median": 1.0,
+   "within15": 1.0,
+   "seed_valid": 0.936,
+   "seeds_distinct": 2.39,
+   "n_multi": 77,
+   "held_early": 2.31,
+   "held_final": 1.7,
+   "reasons": {
+    "ok": 96,
+    "broken": 3,
+    "off_street": 1
+   }
+  }
+ }
+}

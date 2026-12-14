@@ -126,8 +126,9 @@ def main():
     ap.add_argument("--data", default="data/cache/test.npz")
     ap.add_argument("--out", default="results/eval.json")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
-    torch.set_num_threads(4)
+    torch.set_num_threads(args.threads)
     d = dict(np.load(args.data))
     if args.limit:
         d = {k: v[: args.limit] for k, v in d.items()}

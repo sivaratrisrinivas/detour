@@ -94,6 +94,13 @@ function judge(prob) {
 
 // ---------------------------------------------------------------- drawing
 
+// A diagonal link is only drawn when it is a real diagonal street, not the
+// corner of a block or crossing (those already join through the straight links).
+function diagonalOk(r, c, r2, c2, on) {
+  if (r === r2 || c === c2) return true;
+  return !(on(r, c2) || on(r2, c));
+}
+
 function draw() {
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = "#070a10";
@@ -108,24 +115,50 @@ function draw() {
     for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
       const r2 = r + dr, c2 = c + dc;
       if (r2 >= N || c2 < 0 || c2 >= N || !streets[r2 * N + c2]) continue;
+      if (!diagonalOk(r, c, r2, c2, (a, b) => streets[a * N + b] === 1)) continue;
       ctx.moveTo((c + 0.5) * PX, (r + 0.5) * PX);
       ctx.lineTo((c2 + 0.5) * PX, (r2 + 0.5) * PX);
     }
   }
   ctx.stroke();
 
-  // the model's guess at the shown step: warm glow where it believes the route is
+  // the model's guess at the shown step: sodium-lamp glow along the streets it believes in
   const prob = traj[shown - 1];
   if (prob) {
+    const LEVELS = 8, buckets = Array.from({ length: LEVELS }, () => []);
+    const dots = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const i = r * N + c, p = prob[i];
+      if (p < 0.08) continue;
+      let linked = false;
+      for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1], [0, -1], [-1, 0], [-1, -1], [-1, 1]]) {
+        const r2 = r + dr, c2 = c + dc;
+        if (r2 < 0 || r2 >= N || c2 < 0 || c2 >= N) continue;
+        const j = r2 * N + c2, q = prob[j];
+        if (q < 0.08 || !(streets[i] && streets[j])) continue;
+        if (!diagonalOk(r, c, r2, c2, (a, b) => streets[a * N + b] === 1 && prob[a * N + b] >= 0.08)) continue;
+        linked = true;
+        if (j < i) continue;
+        const a = Math.sqrt(p * q);
+        buckets[Math.min(LEVELS - 1, Math.floor(a * LEVELS))].push([c, r, c2, r2]);
+      }
+      if (!linked || !streets[i]) dots.push([c, r, p]);
+    }
     ctx.globalCompositeOperation = "lighter";
-    for (let i = 0; i < N * N; i++) {
-      const p = prob[i];
-      if (p < 0.06) continue;
-      const r = (i / N) | 0, c = i % N;
-      ctx.fillStyle = `rgba(255,181,71,${Math.min(1, p) * 0.22})`;
-      ctx.beginPath(); ctx.arc((c + 0.5) * PX, (r + 0.5) * PX, PX * 1.6, 0, 7); ctx.fill();
-      ctx.fillStyle = `rgba(255,214,140,${Math.min(1, p) * 0.9})`;
-      ctx.fillRect(c * PX + PX * 0.18, r * PX + PX * 0.18, PX * 0.64, PX * 0.64);
+    ctx.lineCap = "round";
+    for (const [width, alpha, colour] of [[PX * 2.2, 0.10, "255,150,40"], [PX * 0.95, 0.55, "255,190,90"], [PX * 0.35, 0.95, "255,236,200"]]) {
+      ctx.lineWidth = width;
+      buckets.forEach((segs, k) => {
+        if (!segs.length) return;
+        ctx.strokeStyle = `rgba(${colour},${alpha * (k + 1) / LEVELS})`;
+        ctx.beginPath();
+        for (const [c, r, c2, r2] of segs) { ctx.moveTo((c + 0.5) * PX, (r + 0.5) * PX); ctx.lineTo((c2 + 0.5) * PX, (r2 + 0.5) * PX); }
+        ctx.stroke();
+      });
+    }
+    for (const [c, r, p] of dots) {        // guesses off the street layout show as loose red sparks
+      ctx.fillStyle = streets[r * N + c] ? `rgba(255,200,120,${p * 0.8})` : `rgba(255,90,90,${p * 0.9})`;
+      ctx.beginPath(); ctx.arc((c + 0.5) * PX, (r + 0.5) * PX, PX * 0.32, 0, 7); ctx.fill();
     }
     ctx.globalCompositeOperation = "source-over";
   }
@@ -143,11 +176,16 @@ function draw() {
   }
   for (const [pt, label] of [[start, "A"], [end, "B"]]) {
     if (!pt) continue;
-    const x = (pt[1] + 0.5) * PX, y = (pt[0] + 0.5) * PX;
+    const px = (pt[1] + 0.5) * PX, py = (pt[0] + 0.5) * PX;
+    // keep the badge fully on the canvas when the point sits on the edge
+    const lim = (v) => Math.min(canvas.width - PX * 1.35, Math.max(PX * 1.35, v));
+    const x = lim(px), y = lim(py);
+    ctx.strokeStyle = "rgba(232,227,214,.35)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(px, py, PX * 2.1, 0, 7); ctx.stroke();
     ctx.fillStyle = "#e8e3d6";
-    ctx.beginPath(); ctx.arc(x, y, PX * 0.9, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, PX * 1.25, 0, 7); ctx.fill();
     ctx.fillStyle = "#06080d";
-    ctx.font = `600 ${Math.round(PX * 1.1)}px ui-monospace, Menlo, monospace`;
+    ctx.font = `700 ${Math.round(PX * 1.4)}px ui-monospace, Menlo, monospace`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(label, x, y + 1);
   }
@@ -247,12 +285,13 @@ $("showShortest").addEventListener("change", draw);
 function resultsTable(r) {
   if (!r) return "";
   const a = r.routes && r.routes.all, b = r.shortest && r.shortest.all;
-  if (!a) return "";
+  if (!a || !b) return "";
   const pct = (v) => (v == null ? "–" : Math.round(v * 100) + "%");
-  const row = (name, x) => `<tr><td>${name}</td><td>${pct(x.valid)}</td><td>${x.ratio_median ?? "–"}</td><td>${x.held_early ?? "–"}</td><td>${x.seeds_distinct}</td></tr>`;
-  return `<h2>Measured on ${a.n} held-out cases</h2><div class="tablewrap"><table>
-<tr><th>trained on</th><th>valid</th><th>length vs shortest</th><th>roads lit at step 5</th><th>different routes over 8 seeds</th></tr>
-${row("routes up to 15% longer", a)}${b ? row("shortest route only", b) : ""}</table></div>`;
+  const row = (name, x) => `<tr><td>${name}</td><td>${pct(x.valid)}</td><td>×${x.ratio_median.toFixed(2)}</td><td>${x.held_early.toFixed(2)}</td><td>${x.seeds_distinct.toFixed(2)}</td></tr>`;
+  return `<h2>Measured on ${a.n} held-out trips</h2><div class="tablewrap"><table>
+<tr><th>trained on</th><th>judge accepts</th><th>median length vs shortest</th><th>good routes still lit at step 5</th><th>different valid routes over 8 seeds</th></tr>
+${row("routes up to 15% longer", a)}${row("shortest route only", b)}</table></div>
+<p class="fine">Both models light up more than one good road early on; that comes from diffusion itself. Training on near-shortest routes adds a little more spread (${a.held_early.toFixed(2)} vs ${b.held_early.toFixed(2)}) and a few more distinct routes, and costs some reliability (${pct(a.valid)} vs ${pct(b.valid)}). One training run each, so treat small gaps with care. "Still lit" counts reference routes, on the ${a.n_multi} trips that have two or more clearly different good routes.</p>`;
 }
 
 async function main() {
@@ -270,8 +309,9 @@ async function main() {
   choose(maps[0]);
   fetch("assets/results.json").then((r) => (r.ok ? r.json() : null)).then((r) => { $("results").innerHTML = resultsTable(r); }).catch(() => {});
   ort.env.wasm.numThreads = 1;
-  ort.env.wasm.wasmPaths = "vendor/";
+  ort.env.wasm.wasmPaths = new URL("vendor/", location.href).href;
   session = await ort.InferenceSession.create("assets/model.onnx", { executionProviders: ["wasm"] });
   $("hint").textContent = `${cur.name} · 960 m square · tap a start point`;
+  document.body.dataset.ready = "1";
 }
 main().catch((e) => { $("hint").textContent = "Couldn't load the model: " + e.message; console.error(e); });

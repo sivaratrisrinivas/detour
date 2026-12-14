@@ -1,0 +1,10 @@
+evaluating routes
+  64/500 257s
+  128/500 523s
+  192/500 792s
+  256/500 1051s
+  320/500 1288s
+  384/500 1546s
+  448/500 1809s
+  500/500 1992s
+{"n": 500, "valid": 0.85, "ratio_median": 1.0, "within15": 0.946, "seed_valid": 0.861, "seeds_distinct": 3.19, "n_multi": 423, "held_early": 2.58, "held_final": 1.66, "reasons": {"ok": 425, "broken": 37, "endpoint_missing": 14, "off_street": 24}}

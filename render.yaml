@@ -1,0 +1,11 @@
+# Render static site fallback (free plan). Serves web/ as-is.
+services:
+  - type: web
+    runtime: static
+    name: detour
+    buildCommand: echo prebuilt
+    staticPublishPath: web
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow

@@ -1,0 +1,7 @@
+// Cloudflare Workers static-assets deploy of web/ (no server code).
+// Headers (X-Robots-Tag) come from web/_headers.
+{
+  "name": "detour",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./web" }
+}

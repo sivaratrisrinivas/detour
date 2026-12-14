@@ -1,0 +1,10 @@
+evaluating shortest
+  64/500 252s
+  128/500 508s
+  192/500 773s
+  256/500 1037s
+  320/500 1292s
+  384/500 1558s
+  448/500 1813s
+  500/500 2007s
+{"n": 500, "valid": 0.892, "ratio_median": 1.0, "within15": 0.98, "seed_valid": 0.884, "seeds_distinct": 2.98, "n_multi": 423, "held_early": 2.31, "held_final": 1.51, "reasons": {"ok": 446, "broken": 31, "off_street": 16, "endpoint_missing": 7}}

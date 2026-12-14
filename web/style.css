@@ -27,7 +27,7 @@ h1 {
 }
 .lede { font-size: 22px; line-height: 1.4; margin: 0 0 28px; color: var(--ink); }
 .stage {
-  display: grid; grid-template-columns: minmax(0, 1fr) 280px;
+  display: grid; grid-template-columns: minmax(0, 640px) minmax(240px, 300px);
   grid-template-areas: "cities cities" "board controls";
   gap: 16px 28px; align-items: start;
 }
@@ -45,7 +45,7 @@ canvas {
   cursor: crosshair; touch-action: manipulation;
 }
 .hint {
-  position: absolute; left: 12px; bottom: 12px; right: 12px;
+  margin-top: 10px; min-height: 1.4em;
   font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--muted);
   pointer-events: none;
 }
