@@ -39,6 +39,7 @@ jobs:
           set -euo pipefail
           test -n "$URL" || { echo "no deployment URL from wrangler"; exit 1; }
           echo "Live URL: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Live URL::$URL"
           for i in 1 2 3 4 5 6; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/") || code=000
             [ "$code" = 200 ] && break
@@ -52,7 +53,9 @@ jobs:
           curl -sS "$URL/robots.txt" | tee /tmp/robots.txt
           grep -q '^Disallow: /$' /tmp/robots.txt
           curl -sS "$URL/" | grep -qi '<meta name="robots" content="noindex, nofollow">'
+          echo "::notice title=Live checks::200, x-robots-tag noindex nofollow, robots.txt Disallow /, meta noindex"
           for f in assets/model.onnx vendor/ort-wasm-simd-threaded.wasm assets/maps.json; do
             c=$(curl -s -o /dev/null -w '%{http_code}' "$URL/$f" || true)
             echo "GET /$f -> $c" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=Asset::GET /$f -> $c"
           done
