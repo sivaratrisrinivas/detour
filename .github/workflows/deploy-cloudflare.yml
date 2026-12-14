@@ -1,0 +1,58 @@
+name: deploy-cloudflare
+
+# Deploys the static site in web/ to Cloudflare Workers static assets
+# (free plan, no server code) using wrangler.jsonc, then checks the live URL.
+# Needs repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy with wrangler
+        id: deploy
+        # cloudflare/wrangler-action v4.1.3
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.173.1"
+          command: deploy
+
+      - name: Check the live site
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          set -euo pipefail
+          test -n "$URL" || { echo "no deployment URL from wrangler"; exit 1; }
+          echo "Live URL: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/") || code=000
+            [ "$code" = 200 ] && break
+            sleep 10
+          done
+          echo "GET / -> $code" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$code" = 200
+          hdr=$(curl -sSI "$URL/" | tr -d '\r' | grep -i '^x-robots-tag:' || true)
+          echo "header: ${hdr:-missing}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$hdr" | grep -qi 'noindex, nofollow'
+          curl -sS "$URL/robots.txt" | tee /tmp/robots.txt
+          grep -q '^Disallow: /$' /tmp/robots.txt
+          curl -sS "$URL/" | grep -qi '<meta name="robots" content="noindex, nofollow">'
+          for f in assets/model.onnx vendor/ort-wasm-simd-threaded.wasm assets/maps.json; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$URL/$f" || true)
+            echo "GET /$f -> $c" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
