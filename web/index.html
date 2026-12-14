@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Detour · watch a model weigh city routes</title>
+<meta name="description" content="A small diffusion model draws a route on real city streets. Watch it light up several roads before it settles on one.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Detour</h1>
+    <p class="lede">Tap two points on the streets. A small diffusion model draws the route, and you can watch it light up several roads before it settles on one.</p>
+  </header>
+
+  <section class="stage">
+    <nav class="cities" id="cities" aria-label="Choose a map"></nav>
+    <div class="board">
+      <canvas id="map" width="640" height="640" aria-label="Street map, tap to set start and end"></canvas>
+      <div class="hint" id="hint">Loading the model…</div>
+    </div>
+    <div class="controls">
+      <input type="range" id="scrub" min="1" max="25" value="25" aria-label="Denoising step" disabled>
+      <div class="row">
+        <span class="step" id="step">step – / 25</span>
+        <button id="reseed" disabled>Try another seed</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="showShortest"> show the true shortest route</label>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>What you're looking at</h2>
+    <p>Each map is a 960 m square of real streets, drawn as a 64 × 64 picture. The model starts from pure noise and cleans it up in 25 steps. At every step it guesses the whole route; the glow is that guess. Early on, the guess often spreads over more than one road. By the end it commits to one.</p>
+    <p>It was trained only on Bengaluru neighbourhoods. None of these maps were in training: two are other Bengaluru areas, three are cities it never saw.</p>
+    <p>A strict judge checks every finished route: every lit pixel must be a street, and the lit pixels must join the two points. No clean-up is applied. A plain shortest-path search is always faster and always right here; this is about seeing how the model thinks, not beating it.</p>
+    <div id="results"></div>
+    <p class="fine">Runs entirely in your browser with ONNX Runtime Web. Map data © <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap contributors</a>, ODbL 1.0.</p>
+  </section>
+</main>
+<script src="vendor/ort.wasm.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
