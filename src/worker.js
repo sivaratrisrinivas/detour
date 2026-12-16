@@ -81,7 +81,11 @@ export async function parse(env, text, opts = {}) {
     max_tokens: 40,
     temperature: 0,
   };
-  if (!opts.plain) input.response_format = { type: "json_schema", json_schema: SCHEMA };
+  // No response_format: on this model Cloudflare's schema-forced JSON mode
+  // answered {"preference":"any","in_scope":false} for nearly every request
+  // (checked on the live deploy, Dec 16 2026), while the same prompt without
+  // it answers correctly. The prompt asks for JSON and normalise() checks it.
+  if (opts.schema) input.response_format = { type: "json_schema", json_schema: SCHEMA };
   const out = await env.AI.run(MODEL, input);
   const raw = out && out.response !== undefined ? out.response : out;
   const r = normalise(raw);
@@ -102,7 +106,7 @@ export default {
     if (!text) return json({ error: "empty request" }, 400, origin);
     try {
       // debug: show the model's raw answer (for checking the deploy; never holds secrets).
-      if (body.debug === true) return json(await parse(env, text, { debug: true, plain: body.plain === true }), 200, origin);
+      if (body.debug === true) return json(await parse(env, text, { debug: true, schema: body.schema === true }), 200, origin);
       const r = await parse(env, text);
       if (!r) return json({ error: "model gave no usable answer" }, 502, origin);
       return json({ ...r, model: MODEL }, 200, origin);
