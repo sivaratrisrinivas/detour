@@ -1,8 +1,10 @@
 """The map areas Detour uses, and which ones are held out from training.
 
 Each area is a square of side 2 * HALF_KM centred on a point. Training areas
-are Bengaluru neighbourhoods; test areas are two other Bengaluru
-neighbourhoods plus three world cities the model never sees in training.
+are Bengaluru neighbourhoods plus Mumbai, Delhi, Chennai, Chicago, Los Angeles
+and Houston. Test areas are two other Bengaluru neighbourhoods, three Indian
+metros and three US metros that never appear in training, plus Paris, New York
+and Barcelona.
 """
 from __future__ import annotations
 
@@ -45,6 +47,28 @@ AREAS: list[Area] = [
     Area("paris-marais", "Le Marais, Paris", 48.8590, 2.3580, "test"),
     Area("nyc-eastvillage", "East Village, New York", 40.7265, -73.9815, "test"),
     Area("bcn-eixample", "Eixample, Barcelona", 41.3910, 2.1650, "test"),
+    # Indian metros, training
+    Area("bom-dadar", "Dadar, Mumbai", 19.0178, 72.8478, "train"),
+    Area("bom-ghatkopar", "Ghatkopar, Mumbai", 19.0790, 72.9080, "train"),
+    Area("del-karolbagh", "Karol Bagh, Delhi", 28.6519, 77.1909, "train"),
+    Area("del-lajpatnagar", "Lajpat Nagar, Delhi", 28.5677, 77.2433, "train"),
+    Area("maa-tnagar", "T. Nagar, Chennai", 13.0418, 80.2341, "train"),
+    Area("maa-annanagar", "Anna Nagar, Chennai", 13.0850, 80.2101, "train"),
+    # US metros, training
+    Area("chi-lincolnpark", "Lincoln Park, Chicago", 41.9214, -87.6513, "train"),
+    Area("chi-pilsen", "Pilsen, Chicago", 41.8564, -87.6619, "train"),
+    Area("lax-koreatown", "Koreatown, Los Angeles", 34.0618, -118.3004, "train"),
+    Area("lax-silverlake", "Silver Lake, Los Angeles", 34.0869, -118.2702, "train"),
+    Area("hou-montrose", "Montrose, Houston", 29.7454, -95.3906, "train"),
+    Area("hou-heights", "The Heights, Houston", 29.7980, -95.3980, "train"),
+    # Indian metros, held out (whole city unseen in training)
+    Area("hyd-ameerpet", "Ameerpet, Hyderabad", 17.4375, 78.4482, "test"),
+    Area("ccu-ballygunge", "Ballygunge, Kolkata", 22.5280, 88.3650, "test"),
+    Area("pnq-shivajinagar", "Shivajinagar, Pune", 18.5204, 73.8567, "test"),
+    # US metros, held out (whole city unseen in training)
+    Area("phl-centercity", "Center City, Philadelphia", 39.9500, -75.1667, "test"),
+    Area("sfo-mission", "Mission District, San Francisco", 37.7599, -122.4148, "test"),
+    Area("atl-midtown", "Midtown, Atlanta", 33.7838, -84.3830, "test"),
 ]
 
 BY_KEY = {a.key: a for a in AREAS}

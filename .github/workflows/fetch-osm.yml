@@ -1,9 +1,13 @@
 name: fetch-osm
 
-# Manual only. Downloads the street ways for each area from Overpass and
-# commits them to data/osm/. Data (c) OpenStreetMap contributors, ODbL.
+# Manual, or on a push to the fetch-osm-data branch. Downloads the street ways
+# for each area that has no file yet and commits them to data/osm/ on the same
+# branch. Data (c) OpenStreetMap contributors, ODbL.
 on:
   workflow_dispatch:
+  push:
+    branches: [fetch-osm-data]
+    paths: [detour/areas.py, scripts/fetch_osm.py, .github/workflows/fetch-osm.yml]
 
 permissions:
   contents: write
