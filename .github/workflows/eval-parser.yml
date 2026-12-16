@@ -27,8 +27,10 @@ jobs:
       - name: Wait for the API to be live
         run: |
           for i in $(seq 1 60); do
-            c=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$SITE/api/parse" -H 'Content-Type: application/json' -d '{"text":"quiet"}' || true)
-            echo "try $i: $c"; [ "$c" = 200 ] && exit 0; sleep 15
+            c=$(curl -s -o /tmp/body -w '%{http_code}' -X POST "$SITE/api/parse" -H 'Content-Type: application/json' -d '{"text":"quiet"}' || true)
+            echo "try $i: $c"; [ "$c" = 200 ] && exit 0
+            if [ "$c" = 503 ] || [ "$c" = 502 ]; then echo "::error title=API $c::$(head -c 300 /tmp/body)"; exit 1; fi
+            sleep 15
           done
           echo "::error title=API::/api/parse never answered 200"; exit 1
       - name: CORS and method checks

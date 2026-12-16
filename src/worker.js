@@ -103,7 +103,9 @@ export default {
     } catch (e) {
       const msg = String(e && e.message || e);
       const limited = msg.includes("3036") || /limit/i.test(msg);
-      return json({ error: limited ? "daily free limit reached" : "model unavailable" }, limited ? 429 : 503, origin);
+      // A short reason helps debugging; it never contains keys (the binding has none).
+      const detail = msg.replace(/[^\x20-\x7e]/g, "").slice(0, 160);
+      return json({ error: limited ? "daily free limit reached" : "model unavailable", detail }, limited ? 429 : 503, origin);
     }
   },
 };
