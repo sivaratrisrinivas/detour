@@ -1,6 +1,7 @@
 // Cloudflare Workers deploy of Detour: static files from web/ plus one small
 // route, POST /api/parse, that asks Workers AI (free plan, no key) to turn a
-// plain-English request into a route preference. Headers (X-Robots-Tag) for
+// plain-English request into a route preference, and POST /api/error, which
+// logs errors the page reports. Headers (X-Robots-Tag) for
 // static files come from web/_headers; the API sets its own.
 {
   "name": "detour",
@@ -11,5 +12,14 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  "ai": { "binding": "AI" }
+  "ai": { "binding": "AI" },
+  // Per-visitor daily cap on /api/parse (src/worker.js, VisitorLimit). The
+  // Workers Free plan allows SQLite-backed Durable Objects only.
+  "durable_objects": {
+    "bindings": [{ "name": "VISITORS", "class_name": "VisitorLimit" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitorLimit"] }],
+  // Workers Logs: console output, including page error reports from
+  // /api/error, kept 7 days. Free plan: 0.5 GB a day, then logging pauses.
+  "observability": { "enabled": true }
 }

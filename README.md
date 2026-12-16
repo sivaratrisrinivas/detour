@@ -88,6 +88,8 @@ bash repro/run_all.sh          # full run, about 4 hours on a 4-core CPU
 QUICK=1 bash repro/run_all.sh  # small run to check the pipeline
 ```
 
+Every push runs the Python and Worker tests (`deploy-cloudflare` workflow); the Cloudflare deploy runs only after they pass on `main`.
+
 Street data is in `data/osm/`. To fetch it again, run the `fetch-osm` GitHub Actions workflow. The parser evaluation needs the live API, so it runs as the `eval-parser` workflow.
 
 ## What's next
@@ -103,6 +105,8 @@ Street data is in `data/osm/`. To fetch it again, run the `fetch-osm` GitHub Act
 - **"Main road" means OSM's trunk, primary and secondary tags.** That is a stand-in for "busy", not traffic data.
 - **One training run, one evaluation run.** The intervals cover the sample of trips, not training noise.
 - **Seeds differ between Python and the browser.** Same model and sampler, but different random generators.
+- **The plain-English parser is capped at 120 requests per visitor per UTC day** (counted by IP address, stored only as a hash, deleted when the day ends), so one person can't use up the shared free model allowance. Past the cap, the page uses the keyword match. People behind one shared address share the cap.
+- **Page errors are logged, not alerted.** The page reports model-load and runtime failures to the Worker, which writes them to Cloudflare Workers Logs (kept 7 days). Nothing the visitor typed is sent.
 
 The first version's numbers (routes without preferences, Bengaluru-only training) are in `results/v1/`, from commit 15eafc0.
 

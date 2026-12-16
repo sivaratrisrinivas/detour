@@ -1,6 +1,25 @@
 // Detour: run the route denoiser in the browser and draw every step.
 "use strict";
 
+// ---------------------------------------------------------- error reports
+// Model-load and runtime failures go to the Worker's /api/error, which writes
+// them to Cloudflare Workers Logs. Both live copies (Cloudflare and Render)
+// report there; local copies don't. Sent: what failed and where in the code.
+// Never sent: what the visitor typed, where they tapped, or who they are.
+const REPORT_HOSTS = ["detour.lowkey-srinivas.workers.dev", "detour-scpm.onrender.com"];
+let reportsLeft = 3;
+function reportError(kind, err) {
+  if (!REPORT_HOSTS.includes(location.hostname) || reportsLeft <= 0) return;
+  reportsLeft -= 1;
+  const e = err instanceof Error ? err : new Error(String(err));
+  const body = JSON.stringify({ kind, message: String(e.message).slice(0, 300), stack: String(e.stack || "").slice(0, 1000) });
+  const url = location.hostname.endsWith("workers.dev") ? "/api/error" : "https://detour.lowkey-srinivas.workers.dev/api/error";
+  // text/plain keeps this a simple cross-origin request (no preflight).
+  fetch(url, { method: "POST", headers: { "Content-Type": "text/plain" }, body, keepalive: true }).catch(() => {});
+}
+window.addEventListener("error", (e) => reportError("runtime", e.error || e.message));
+window.addEventListener("unhandledrejection", (e) => reportError("runtime", e.reason));
+
 const N = 64;
 const STEPS = 25;
 const $ = (id) => document.getElementById(id);
@@ -399,4 +418,4 @@ async function main() {
   $("hint").textContent = `${cur.name} · 960 m square · tap a start point`;
   document.body.dataset.ready = "1";
 }
-main().catch((e) => { $("hint").textContent = "Couldn't load the model: " + e.message; console.error(e); });
+main().catch((e) => { $("hint").textContent = "Couldn't load the model: " + e.message; console.error(e); reportError("model_load", e); });

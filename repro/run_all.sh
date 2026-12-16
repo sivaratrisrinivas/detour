@@ -12,7 +12,7 @@ else
   TRAIN=1000; TEST=100; STEPS=8000; LIMIT=0; BEST=4
 fi
 $PY -m pytest -q tests/test_core.py
-node --test tests/worker.test.mjs
+node --test tests/*.mjs
 $PY scripts/build_data.py --train-per-area $TRAIN --test-per-area $TEST
 $PY scripts/train.py --data data/cache/train.npz --out runs/pref --steps $STEPS --threads 4
 # Same held-out trips for every system: weighted shortest path (exact), the first

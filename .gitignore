@@ -8,3 +8,4 @@ node_modules/
 *.pt
 !web/**
 .pytest_cache/
+.wrangler/

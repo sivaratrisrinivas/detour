@@ -3,7 +3,9 @@ name: eval-parser
 # Scores the live plain-English request parser (POST /api/parse on the
 # Cloudflare deploy, Workers AI free plan) against evals/parser/requests.jsonl,
 # next to the keyword fallback. Run by hand after a deploy; each run makes
-# about 100 small model calls, well inside the free daily allowance.
+# about 106 small model calls, well inside the free daily allowance and
+# inside the per-visitor cap of 120 a day (src/worker.js). A second run from
+# the same runner address on the same UTC day would get 429s, counted as errors.
 on:
   workflow_dispatch:
 

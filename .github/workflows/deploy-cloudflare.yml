@@ -1,22 +1,47 @@
 name: deploy-cloudflare
 
-# Deploys the static site in web/ to Cloudflare Workers static assets
-# (free plan, no server code) using wrangler.jsonc, then checks the live URL.
+# Runs the tests, then (only if they pass) deploys web/ and src/worker.js to
+# Cloudflare Workers (free plan) using wrangler.jsonc, then checks the live URL.
 # Needs repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# Tests also run on pull requests; deploys happen only from main.
 on:
   push:
-    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-cloudflare
+  group: deploy-cloudflare-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  test:
+    # Unit tests only: no network, no secrets. Checks that need the trained
+    # checkpoint (runs/, not in git) skip themselves.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install numpy scipy onnxruntime pytest
+      - name: Python tests
+        run: python -m pytest -q -rs tests
+      - name: Worker tests
+        run: node --test tests/*.mjs
+
   deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -59,3 +84,27 @@ jobs:
             echo "GET /$f -> $c" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "::notice title=Asset::GET /$f -> $c"
           done
+
+      - name: Check the visitor limit and the error log endpoint
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        # Empty requests count toward the limit but never reach the model, so
+        # this costs no Workers AI usage. It uses up this runner's own
+        # allowance for the day (runners change address between runs).
+        run: |
+          set -euo pipefail
+          codes=""
+          for i in $(seq 1 130); do
+            c=$(curl -s -o /tmp/b -w '%{http_code}' -X POST "$URL/api/parse" -H 'Content-Type: application/json' -d '{"text":""}' || echo 000)
+            codes="$codes $c"
+            [ "$c" = 429 ] && break
+          done
+          n400=$(echo $codes | tr ' ' '\n' | grep -c '^400$' || true)
+          echo "::notice title=Visitor limit::$n400 empty requests answered 400, then: $c $(head -c 200 /tmp/b)"
+          echo "visitor limit: $n400 x 400, then $c" >> "$GITHUB_STEP_SUMMARY"
+          test "$c" = 429
+          e=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/api/error" -H "Origin: $URL" -H 'Content-Type: text/plain' \
+                -d '{"kind":"deploy_check","message":"test report from the deploy workflow"}')
+          x=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/api/error" -H 'Origin: https://example.com' -H 'Content-Type: text/plain' -d '{"kind":"x"}')
+          echo "::notice title=Error endpoint::our origin -> $e, other origin -> $x"
+          test "$e" = 204 && test "$x" = 403

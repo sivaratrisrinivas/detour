@@ -5,7 +5,9 @@ import { createRequire } from "node:module";
 import worker, { normalise } from "../src/worker.js";
 const { parseRules } = createRequire(import.meta.url)("../web/rules.js");
 
-const env = (run) => ({ AI: { run }, ASSETS: { fetch: async () => new Response("asset") } });
+// The visitor limit always says yes here; tests/limits.test.mjs covers it.
+const allow = { idFromName: (n) => n, get: () => ({ fetch: async () => Response.json({ ok: true }) }) };
+const env = (run) => ({ AI: { run }, ASSETS: { fetch: async () => new Response("asset") }, VISITORS: allow });
 const call = (e, path, init) => worker.fetch(new Request("https://detour.lowkey-srinivas.workers.dev" + path, init), e);
 const post = (text, origin = "https://detour-scpm.onrender.com") =>
   ({ method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
