@@ -6,7 +6,7 @@
 // past that, calls fail with error 3036 and nothing is charged). No API key
 // exists anywhere: the binding is authorised by the account itself.
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const ALLOWED_ORIGINS = new Set([
   "https://detour.lowkey-srinivas.workers.dev",
   "https://detour-scpm.onrender.com",
