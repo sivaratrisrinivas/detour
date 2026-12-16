@@ -1,0 +1,68 @@
+name: eval-parser
+
+# Scores the live plain-English request parser (POST /api/parse on the
+# Cloudflare deploy, Workers AI free plan) against evals/parser/requests.jsonl,
+# next to the keyword fallback. Run by hand after a deploy; each run makes
+# about 100 small model calls, well inside the free daily allowance.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE: https://detour.lowkey-srinivas.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Wait for the API to be live
+        run: |
+          for i in $(seq 1 60); do
+            c=$(curl -s -o /tmp/body -w '%{http_code}' -X POST "$SITE/api/parse" -H 'Content-Type: application/json' -d '{"text":"quiet"}' || true)
+            echo "try $i: $c"; [ "$c" = 200 ] && exit 0
+            if [ "$c" = 503 ] || [ "$c" = 502 ]; then echo "::error title=API $c::$(head -c 300 /tmp/body)"; exit 1; fi
+            sleep 15
+          done
+          echo "::error title=API::/api/parse never answered 200"; exit 1
+      - name: Show a few raw model answers
+        run: |
+          for q in "quiet streets please" "take the main roads" "I hate traffic" "fastest way"; do
+            for schema in true false; do
+              b=$(curl -s -X POST "$SITE/api/parse" -H 'Content-Type: application/json' -d "{\"text\":\"$q\",\"debug\":true,\"schema\":$schema}")
+              echo "::notice title=raw schema=$schema $q::$b"
+            done
+          done
+      - name: CORS and method checks
+        run: |
+          set -euo pipefail
+          ok=$(curl -s -D - -o /dev/null -X OPTIONS "$SITE/api/parse" -H 'Origin: https://detour-scpm.onrender.com' -H 'Access-Control-Request-Method: POST' | tr -d '\r' | grep -i '^access-control-allow-origin:' || true)
+          bad=$(curl -s -D - -o /dev/null -X OPTIONS "$SITE/api/parse" -H 'Origin: https://example.com' -H 'Access-Control-Request-Method: POST' | tr -d '\r' | grep -i '^access-control-allow-origin:' || true)
+          get=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/parse")
+          echo "::notice title=CORS::render origin -> '${ok}'; other origin -> '${bad:-none}'; GET -> $get"
+          echo "$ok" | grep -q 'detour-scpm.onrender.com'
+          test -z "$bad"
+          test "$get" = 405
+      - name: Score the parser
+        run: |
+          set -euo pipefail
+          node scripts/eval_parser.mjs --url "$SITE/api/parse" --origin "$SITE" --out /tmp/traces.jsonl > /tmp/summary.json
+          cat /tmp/summary.json >> "$GITHUB_STEP_SUMMARY"
+          node -e '
+            const s = require("/tmp/summary.json");
+            for (const x of s) {
+              const pick = (g) => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.acc]));
+              console.log(`::notice title=${x.system}::` + JSON.stringify({ n: x.n, pref: x.preference_accuracy, flag: x.in_scope_accuracy, errors: x.errors,
+                intent: pick(x.by_intent), phrasing: pick(x.by_phrasing), language: pick(x.by_language) }));
+              console.log(`::notice title=${x.system} misses::` + x.misses.join(" "));
+            }'
+          node -e '
+            const fs = require("fs");
+            const t = fs.readFileSync("/tmp/traces.jsonl", "utf8").trim().split("\n").map(JSON.parse).filter((r) => r.system === "llm");
+            const flags = t.filter((r) => r.flag_ok === false).map((r) => `${r.id}:${r.got.in_scope}`);
+            console.log("::notice title=llm flag misses::" + flags.join(" "));'

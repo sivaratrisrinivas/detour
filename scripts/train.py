@@ -1,9 +1,11 @@
 """Train the route denoiser on CPU.
 
-  python scripts/train.py --target routes   --out runs/routes     # any route <= 15% longer
-  python scripts/train.py --target shortest --out runs/shortest   # baseline: shortest only
+  python scripts/train.py --out runs/pref
 
-Same data, same model, same steps; only the training target differs.
+Each training example picks one of three preferences at random (any, quiet,
+main), shows the model the main-road layer and a constant plane saying which
+preference is on, and asks it to draw one of that preference's good routes
+(the best route under that preference's cost, or one at most 15% dearer).
 """
 from __future__ import annotations
 
@@ -18,7 +20,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from detour.dataset import cond_tensor  # noqa: E402
+from detour.dataset import PREF_VALUE, PREFS, cond_tensor, unpack_routes  # noqa: E402
 from detour.diffusion import training_loss  # noqa: E402
 from detour.model import RouteUNet, n_params  # noqa: E402
 
@@ -46,7 +48,6 @@ def augment(arrs, start, end, k, flip):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/cache/train.npz")
-    ap.add_argument("--target", choices=["routes", "shortest"], required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--steps", type=int, default=8000)
     ap.add_argument("--batch", type=int, default=32)
@@ -59,11 +60,12 @@ def main():
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     d = np.load(args.data)
-    streets, start, end = d["streets"], d["start"], d["end"]
-    routes, n_routes = d["routes"], d["n_routes"]
+    streets, main, start, end = d["streets"], d["main"], d["start"], d["end"]
+    bits, n_routes = d["routes_bits"], d["n_routes"]
     N = len(streets)
+    pref_vals = np.array([PREF_VALUE[p] for p in PREFS], np.float32)
 
-    model = RouteUNet()
+    model = RouteUNet(in_ch=6)
     ema = copy.deepcopy(model).eval()
     for p in ema.parameters():
         p.requires_grad_(False)
@@ -73,18 +75,16 @@ def main():
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     log = open(out / "log.jsonl", "a")
-    print(f"examples={N} params={n_params(model)} target={args.target}", flush=True)
+    print(f"examples={N} params={n_params(model)}", flush=True)
     t0 = time.time()
     for step in range(1, args.steps + 1):
         idx = rng.integers(0, N, args.batch)
-        if args.target == "shortest":
-            pick = np.zeros(args.batch, int)
-        else:
-            pick = (rng.random(args.batch) * n_routes[idx]).astype(int)
-        tgt = routes[idx, pick]
-        (s_, t_), st, en = augment([streets[idx], tgt], start[idx], end[idx],
-                                   int(rng.integers(4)), bool(rng.integers(2)))
-        cond = torch.from_numpy(cond_tensor(s_, st, en))
+        mode = rng.integers(0, len(PREFS), args.batch)
+        pick = (rng.random(args.batch) * n_routes[idx, mode]).astype(int)
+        tgt = unpack_routes(bits[idx, mode, pick])
+        (s_, m_, t_), st, en = augment([streets[idx], main[idx], tgt], start[idx], end[idx],
+                                       int(rng.integers(4)), bool(rng.integers(2)))
+        cond = torch.from_numpy(cond_tensor(s_, st, en, m_, pref_vals[mode]))
         route = torch.from_numpy(t_[:, None].astype(np.float32))
         loss = training_loss(model, route, cond)
         opt.zero_grad(set_to_none=True)

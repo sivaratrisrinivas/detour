@@ -21,11 +21,23 @@ NEIGHBOURS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 
 
 # ---------------------------------------------------------------- OSM -> image
 
-def ways_from_overpass(doc: dict) -> list[list[tuple[float, float]]]:
-    """Overpass `out geom` JSON -> list of polylines of (lat, lon)."""
+# OSM road classes we treat as "main roads": the big, busy through-roads.
+# Everything else we keep (tertiary, unclassified, residential, living_street)
+# counts as a side street.
+MAIN_CLASSES = frozenset({"trunk", "trunk_link", "primary", "primary_link",
+                          "secondary", "secondary_link"})
+
+
+def ways_from_overpass(doc: dict, only: str | None = None) -> list[list[tuple[float, float]]]:
+    """Overpass `out geom` JSON -> list of polylines of (lat, lon).
+
+    only=None keeps every way; only="main" keeps main roads (MAIN_CLASSES).
+    """
     ways = []
     for el in doc.get("elements", []):
         if el.get("type") != "way" or "geometry" not in el:
+            continue
+        if only == "main" and el.get("tags", {}).get("highway") not in MAIN_CLASSES:
             continue
         pts = [(g["lat"], g["lon"]) for g in el["geometry"] if g is not None]
         if len(pts) >= 2:
@@ -82,8 +94,12 @@ def rasterize(ways, area: Area, metres_per_px: float = METRES_PER_PX) -> np.ndar
 
 # ---------------------------------------------------------------- pixel graph
 
-def build_graph(streets: np.ndarray) -> csr_matrix:
-    """8-connected graph over street pixels; node id = r * W + c."""
+def build_graph(streets: np.ndarray, px_cost: np.ndarray | None = None) -> csr_matrix:
+    """8-connected graph over street pixels; node id = r * W + c.
+
+    px_cost (optional, same shape) makes some pixels dearer to walk through:
+    an edge costs its step length times the mean cost of its two pixels.
+    """
     H, W = streets.shape
     rows, cols, wts = [], [], []
     rr, cc = np.nonzero(streets)
@@ -95,7 +111,10 @@ def build_graph(streets: np.ndarray) -> csr_matrix:
         hit = on[r2_, c2_]
         rows.append(r1_[hit] * W + c1_[hit])
         cols.append(r2_[hit] * W + c2_[hit])
-        wts.append(np.full(hit.sum(), SQRT2 if dr and dc else 1.0))
+        step = np.full(hit.sum(), SQRT2 if dr and dc else 1.0)
+        if px_cost is not None:
+            step = step * 0.5 * (px_cost[r1_[hit], c1_[hit]] + px_cost[r2_[hit], c2_[hit]])
+        wts.append(step)
     rows, cols, wts = (np.concatenate(x) for x in (rows, cols, wts))
     return csr_matrix((wts, (rows, cols)), shape=(H * W, H * W))
 
@@ -131,6 +150,38 @@ def route_length(path: list[int], W: int) -> float:
     return total
 
 
+def path_cost(path: list[int], W: int, px_cost: np.ndarray | None = None) -> float:
+    """Cost of a pixel path under build_graph's edge costs."""
+    if px_cost is None:
+        return route_length(path, W)
+    flat = px_cost.ravel()
+    total = 0.0
+    for a, b in zip(path, path[1:]):
+        ra, ca = divmod(a, W)
+        rb, cb = divmod(b, W)
+        step = SQRT2 if (ra != rb and ca != cb) else 1.0
+        total += step * 0.5 * (flat[a] + flat[b])
+    return total
+
+
+def main_share(path: list[int], main: np.ndarray) -> float:
+    """Share of a route's length that runs on main-road pixels.
+
+    Each step counts as main if both of its pixels are main-road pixels.
+    """
+    W = main.shape[1]
+    flat = main.ravel().astype(bool)
+    on = tot = 0.0
+    for a, b in zip(path, path[1:]):
+        ra, ca = divmod(a, W)
+        rb, cb = divmod(b, W)
+        step = SQRT2 if (ra != rb and ca != cb) else 1.0
+        tot += step
+        if flat[a] and flat[b]:
+            on += step
+    return on / tot if tot else 0.0
+
+
 def path_to_mask(path: list[int], shape) -> np.ndarray:
     m = np.zeros(shape, dtype=np.uint8)
     W = shape[1]
@@ -146,12 +197,13 @@ def jaccard(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def near_shortest_routes(graph: csr_matrix, shape, src: int, dst: int, rng: np.random.Generator,
-                         slack: float = 0.15, tries: int = 40):
+                         slack: float = 0.15, tries: int = 40, px_cost: np.ndarray | None = None):
     """Sample good routes from src to dst: each is at most (1+slack) x shortest.
 
     Method: pick a random "via" street pixel v with d(s,v) + d(v,t) <= (1+slack) L,
     join the shortest s->v and v->t paths, and keep it only if it never visits a
     pixel twice. Returns (shortest_length, [shortest_path, *other_paths]).
+    With px_cost, "length" means cost under that graph (graph must match it).
     """
     d, pred = dijkstra(graph, directed=False, indices=[src, dst], return_predecessors=True)
     L = d[0, dst]
@@ -171,7 +223,7 @@ def near_shortest_routes(graph: csr_matrix, shape, src: int, dst: int, rng: np.r
         p = a + b[1:]
         if len(set(p)) != len(p):
             continue
-        if route_length(p, shape[1]) <= (1 + slack) * L + 1e-9:
+        if path_cost(p, shape[1], px_cost) <= (1 + slack) * L + 1e-9:
             routes.append(p)
     return L, routes
 

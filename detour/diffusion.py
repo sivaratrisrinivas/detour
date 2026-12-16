@@ -41,8 +41,14 @@ def ddim_timesteps(steps: int) -> np.ndarray:
 
 
 @torch.no_grad()
-def sample(model, cond: torch.Tensor, steps: int = 25, seed: int = 0, keep_trajectory: bool = False):
-    """Returns (final probability map (B,H,W), list of per-step probability maps)."""
+def sample(model, cond: torch.Tensor, steps: int = 25, seed: int = 0, keep_trajectory: bool = False,
+           steer=None):
+    """Returns (final probability map (B,H,W), list of per-step probability maps).
+
+    model: a torch module or any callable (x, t) -> logits.
+    steer: optional callable logits -> logits applied at every step, used for
+    training-free guidance (e.g. pushing logits down on main roads).
+    """
     B, _, H, W = cond.shape
     g = torch.Generator().manual_seed(seed)
     x = torch.randn(B, 1, H, W, generator=g)
@@ -53,6 +59,8 @@ def sample(model, cond: torch.Tensor, steps: int = 25, seed: int = 0, keep_traje
         t, t_next = float(ts[i]), float(ts[i + 1])
         tt = torch.full((B,), t)
         logits = model(torch.cat([x, cond], 1), tt)
+        if steer is not None:
+            logits = steer(logits)
         prob = torch.sigmoid(logits)
         x0 = prob * 2 - 1
         ab = alpha_bar(torch.tensor(t))

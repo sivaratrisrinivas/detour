@@ -1,0 +1,4882 @@
+{
+ "baseline|any": {
+  "all": {
+   "n": 1100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.997,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.254,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 1100
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 1.0,
+   "valid_ci": [
+    0.992,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.256,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 500
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 1.0,
+   "valid_ci": [
+    0.981,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.15,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 200
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 1.0,
+   "valid_ci": [
+    0.981,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.268,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 200
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 1.0,
+   "valid_ci": [
+    0.987,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.182,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 300
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 1.0,
+   "valid_ci": [
+    0.99,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.354,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 400
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.402,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.343,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.076,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.224,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.144,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.233,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.444,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.193,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.452,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.168,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.0,
+   "main_share_mean": 0.116,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  }
+ },
+ "baseline|quiet": {
+  "all": {
+   "n": 1100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.997,
+    1.0
+   ],
+   "ratio_median": 1.013,
+   "ratio_mean": 1.072,
+   "main_share_mean": 0.086,
+   "n_choice": 468,
+   "followed": 1.0,
+   "followed_ci": [
+    0.992,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.12,
+   "kinds": {
+    "ok": 1075,
+    "too_long": 25
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 1.0,
+   "valid_ci": [
+    0.992,
+    1.0
+   ],
+   "ratio_median": 1.015,
+   "ratio_mean": 1.071,
+   "main_share_mean": 0.085,
+   "n_choice": 218,
+   "followed": 1.0,
+   "followed_ci": [
+    0.983,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.118,
+   "kinds": {
+    "ok": 490,
+    "too_long": 10
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 1.0,
+   "valid_ci": [
+    0.981,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.035,
+   "main_share_mean": 0.044,
+   "n_choice": 59,
+   "followed": 1.0,
+   "followed_ci": [
+    0.939,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.081,
+   "kinds": {
+    "ok": 199,
+    "too_long": 1
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 1.0,
+   "valid_ci": [
+    0.981,
+    1.0
+   ],
+   "ratio_median": 1.02,
+   "ratio_mean": 1.075,
+   "main_share_mean": 0.067,
+   "n_choice": 100,
+   "followed": 1.0,
+   "followed_ci": [
+    0.963,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.086,
+   "kinds": {
+    "ok": 197,
+    "too_long": 3
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 1.0,
+   "valid_ci": [
+    0.987,
+    1.0
+   ],
+   "ratio_median": 1.007,
+   "ratio_mean": 1.065,
+   "main_share_mean": 0.061,
+   "n_choice": 100,
+   "followed": 1.0,
+   "followed_ci": [
+    0.963,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.1,
+   "kinds": {
+    "ok": 293,
+    "too_long": 7
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 1.0,
+   "valid_ci": [
+    0.99,
+    1.0
+   ],
+   "ratio_median": 1.022,
+   "ratio_mean": 1.094,
+   "main_share_mean": 0.136,
+   "n_choice": 209,
+   "followed": 1.0,
+   "followed_ci": [
+    0.982,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.156,
+   "kinds": {
+    "ok": 386,
+    "too_long": 14
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.017,
+   "ratio_mean": 1.106,
+   "main_share_mean": 0.179,
+   "n_choice": 49,
+   "followed": 1.0,
+   "followed_ci": [
+    0.927,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.208,
+   "kinds": {
+    "ok": 96,
+    "too_long": 4
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.034,
+   "ratio_mean": 1.08,
+   "main_share_mean": 0.083,
+   "n_choice": 65,
+   "followed": 1.0,
+   "followed_ci": [
+    0.944,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.088,
+   "kinds": {
+    "ok": 99,
+    "too_long": 1
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.021,
+   "main_share_mean": 0.017,
+   "n_choice": 18,
+   "followed": 1.0,
+   "followed_ci": [
+    0.824,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.026,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.016,
+   "ratio_mean": 1.049,
+   "main_share_mean": 0.072,
+   "n_choice": 41,
+   "followed": 1.0,
+   "followed_ci": [
+    0.914,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.105,
+   "kinds": {
+    "ok": 99,
+    "too_long": 1
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.064,
+   "main_share_mean": 0.042,
+   "n_choice": 24,
+   "followed": 1.0,
+   "followed_ci": [
+    0.862,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.076,
+   "kinds": {
+    "ok": 98,
+    "too_long": 2
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.017,
+   "ratio_mean": 1.091,
+   "main_share_mean": 0.078,
+   "n_choice": 46,
+   "followed": 1.0,
+   "followed_ci": [
+    0.923,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.104,
+   "kinds": {
+    "ok": 96,
+    "too_long": 4
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.037,
+   "ratio_mean": 1.135,
+   "main_share_mean": 0.202,
+   "n_choice": 59,
+   "followed": 1.0,
+   "followed_ci": [
+    0.939,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.208,
+   "kinds": {
+    "ok": 94,
+    "too_long": 6
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.069,
+   "main_share_mean": 0.051,
+   "n_choice": 35,
+   "followed": 1.0,
+   "followed_ci": [
+    0.901,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.084,
+   "kinds": {
+    "ok": 98,
+    "too_long": 2
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.054,
+   "ratio_mean": 1.107,
+   "main_share_mean": 0.137,
+   "n_choice": 76,
+   "followed": 1.0,
+   "followed_ci": [
+    0.952,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.12,
+   "kinds": {
+    "ok": 97,
+    "too_long": 3
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.039,
+   "main_share_mean": 0.063,
+   "n_choice": 30,
+   "followed": 1.0,
+   "followed_ci": [
+    0.886,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.114,
+   "kinds": {
+    "ok": 99,
+    "too_long": 1
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.03,
+   "main_share_mean": 0.028,
+   "n_choice": 25,
+   "followed": 1.0,
+   "followed_ci": [
+    0.867,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.039,
+   "kinds": {
+    "ok": 99,
+    "too_long": 1
+   }
+  }
+ },
+ "baseline|main": {
+  "all": {
+   "n": 1100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.997,
+    1.0
+   ],
+   "ratio_median": 1.032,
+   "ratio_mean": 1.098,
+   "main_share_mean": 0.513,
+   "n_choice": 632,
+   "followed": 1.0,
+   "followed_ci": [
+    0.994,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.681,
+   "kinds": {
+    "ok": 1054,
+    "too_long": 46
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 1.0,
+   "valid_ci": [
+    0.992,
+    1.0
+   ],
+   "ratio_median": 1.026,
+   "ratio_mean": 1.09,
+   "main_share_mean": 0.513,
+   "n_choice": 280,
+   "followed": 1.0,
+   "followed_ci": [
+    0.986,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.692,
+   "kinds": {
+    "ok": 484,
+    "too_long": 16
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 1.0,
+   "valid_ci": [
+    0.981,
+    1.0
+   ],
+   "ratio_median": 1.011,
+   "ratio_mean": 1.078,
+   "main_share_mean": 0.373,
+   "n_choice": 100,
+   "followed": 1.0,
+   "followed_ci": [
+    0.963,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.618,
+   "kinds": {
+    "ok": 194,
+    "too_long": 6
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 1.0,
+   "valid_ci": [
+    0.981,
+    1.0
+   ],
+   "ratio_median": 1.036,
+   "ratio_mean": 1.105,
+   "main_share_mean": 0.573,
+   "n_choice": 127,
+   "followed": 1.0,
+   "followed_ci": [
+    0.971,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.736,
+   "kinds": {
+    "ok": 194,
+    "too_long": 6
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 1.0,
+   "valid_ci": [
+    0.987,
+    1.0
+   ],
+   "ratio_median": 1.027,
+   "ratio_mean": 1.095,
+   "main_share_mean": 0.392,
+   "n_choice": 155,
+   "followed": 1.0,
+   "followed_ci": [
+    0.976,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.583,
+   "kinds": {
+    "ok": 289,
+    "too_long": 11
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 1.0,
+   "valid_ci": [
+    0.99,
+    1.0
+   ],
+   "ratio_median": 1.041,
+   "ratio_mean": 1.106,
+   "main_share_mean": 0.644,
+   "n_choice": 250,
+   "followed": 1.0,
+   "followed_ci": [
+    0.985,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.739,
+   "kinds": {
+    "ok": 377,
+    "too_long": 23
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.042,
+   "ratio_mean": 1.115,
+   "main_share_mean": 0.655,
+   "n_choice": 60,
+   "followed": 1.0,
+   "followed_ci": [
+    0.94,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.713,
+   "kinds": {
+    "ok": 92,
+    "too_long": 8
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.058,
+   "ratio_mean": 1.137,
+   "main_share_mean": 0.784,
+   "n_choice": 81,
+   "followed": 1.0,
+   "followed_ci": [
+    0.955,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.824,
+   "kinds": {
+    "ok": 95,
+    "too_long": 5
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.049,
+   "main_share_mean": 0.232,
+   "n_choice": 40,
+   "followed": 1.0,
+   "followed_ci": [
+    0.912,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.539,
+   "kinds": {
+    "ok": 98,
+    "too_long": 2
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.035,
+   "ratio_mean": 1.108,
+   "main_share_mean": 0.513,
+   "n_choice": 60,
+   "followed": 1.0,
+   "followed_ci": [
+    0.94,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.67,
+   "kinds": {
+    "ok": 96,
+    "too_long": 4
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.074,
+   "main_share_mean": 0.311,
+   "n_choice": 44,
+   "followed": 1.0,
+   "followed_ci": [
+    0.92,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.504,
+   "kinds": {
+    "ok": 96,
+    "too_long": 4
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.046,
+   "ratio_mean": 1.11,
+   "main_share_mean": 0.474,
+   "n_choice": 58,
+   "followed": 1.0,
+   "followed_ci": [
+    0.938,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.629,
+   "kinds": {
+    "ok": 96,
+    "too_long": 4
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.024,
+   "ratio_mean": 1.083,
+   "main_share_mean": 0.673,
+   "n_choice": 53,
+   "followed": 1.0,
+   "followed_ci": [
+    0.932,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.728,
+   "kinds": {
+    "ok": 96,
+    "too_long": 4
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.011,
+   "ratio_mean": 1.073,
+   "main_share_mean": 0.362,
+   "n_choice": 46,
+   "followed": 1.0,
+   "followed_ci": [
+    0.923,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.582,
+   "kinds": {
+    "ok": 99,
+    "too_long": 1
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.07,
+   "ratio_mean": 1.113,
+   "main_share_mean": 0.856,
+   "n_choice": 79,
+   "followed": 1.0,
+   "followed_ci": [
+    0.954,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.88,
+   "kinds": {
+    "too_long": 6,
+    "ok": 94
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.035,
+   "ratio_mean": 1.102,
+   "main_share_mean": 0.391,
+   "n_choice": 53,
+   "followed": 1.0,
+   "followed_ci": [
+    0.932,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.599,
+   "kinds": {
+    "ok": 97,
+    "too_long": 3
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.031,
+   "ratio_mean": 1.113,
+   "main_share_mean": 0.394,
+   "n_choice": 58,
+   "followed": 1.0,
+   "followed_ci": [
+    0.938,
+    1.0
+   ],
+   "followed_valid": 1.0,
+   "main_share_choice": 0.584,
+   "kinds": {
+    "ok": 95,
+    "too_long": 5
+   }
+  }
+ },
+ "new|any": {
+  "all": {
+   "n": 1100,
+   "valid": 0.908,
+   "valid_ci": [
+    0.89,
+    0.924
+   ],
+   "ratio_median": 1.008,
+   "ratio_mean": 1.04,
+   "main_share_mean": 0.262,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 996,
+    "broken": 55,
+    "off_street": 36,
+    "endpoint_missing": 10,
+    "too_long": 3
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.918,
+   "valid_ci": [
+    0.891,
+    0.939
+   ],
+   "ratio_median": 1.005,
+   "ratio_mean": 1.042,
+   "main_share_mean": 0.258,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 458,
+    "broken": 22,
+    "off_street": 12,
+    "endpoint_missing": 7,
+    "too_long": 1
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.9,
+   "valid_ci": [
+    0.851,
+    0.934
+   ],
+   "ratio_median": 1.011,
+   "ratio_mean": 1.042,
+   "main_share_mean": 0.15,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 180,
+    "broken": 15,
+    "off_street": 5
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.92,
+   "valid_ci": [
+    0.874,
+    0.95
+   ],
+   "ratio_median": 1.008,
+   "ratio_mean": 1.051,
+   "main_share_mean": 0.257,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 183,
+    "endpoint_missing": 4,
+    "off_street": 6,
+    "broken": 6,
+    "too_long": 1
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.84,
+   "valid_ci": [
+    0.794,
+    0.877
+   ],
+   "ratio_median": 1.014,
+   "ratio_mean": 1.042,
+   "main_share_mean": 0.206,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 251,
+    "off_street": 21,
+    "broken": 25,
+    "too_long": 1,
+    "endpoint_missing": 2
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.958,
+   "valid_ci": [
+    0.933,
+    0.973
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.032,
+   "main_share_mean": 0.354,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 382,
+    "broken": 9,
+    "endpoint_missing": 4,
+    "off_street": 4,
+    "too_long": 1
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 0.95,
+   "valid_ci": [
+    0.888,
+    0.978
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.038,
+   "main_share_mean": 0.378,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "broken": 4,
+    "ok": 95,
+    "off_street": 1
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.91,
+   "valid_ci": [
+    0.838,
+    0.952
+   ],
+   "ratio_median": 1.016,
+   "ratio_mean": 1.06,
+   "main_share_mean": 0.33,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 90,
+    "broken": 3,
+    "too_long": 1,
+    "off_street": 3,
+    "endpoint_missing": 3
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.88,
+   "valid_ci": [
+    0.802,
+    0.93
+   ],
+   "ratio_median": 1.011,
+   "ratio_mean": 1.044,
+   "main_share_mean": 0.063,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 88,
+    "broken": 8,
+    "off_street": 4
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.92,
+   "valid_ci": [
+    0.85,
+    0.959
+   ],
+   "ratio_median": 1.013,
+   "ratio_mean": 1.041,
+   "main_share_mean": 0.232,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 92,
+    "broken": 7,
+    "off_street": 1
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.77,
+   "valid_ci": [
+    0.678,
+    0.842
+   ],
+   "ratio_median": 1.011,
+   "ratio_mean": 1.03,
+   "main_share_mean": 0.157,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 77,
+    "off_street": 10,
+    "broken": 12,
+    "endpoint_missing": 1
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.79,
+   "valid_ci": [
+    0.7,
+    0.858
+   ],
+   "ratio_median": 1.018,
+   "ratio_mean": 1.051,
+   "main_share_mean": 0.293,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 78,
+    "off_street": 9,
+    "broken": 12,
+    "too_long": 1
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 0.95,
+   "valid_ci": [
+    0.888,
+    0.978
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.024,
+   "main_share_mean": 0.465,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 95,
+    "broken": 1,
+    "endpoint_missing": 3,
+    "off_street": 1
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 0.93,
+   "valid_ci": [
+    0.863,
+    0.966
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.043,
+   "main_share_mean": 0.185,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 93,
+    "endpoint_missing": 1,
+    "off_street": 3,
+    "broken": 3
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 0.97,
+   "valid_ci": [
+    0.915,
+    0.99
+   ],
+   "ratio_median": 1.021,
+   "ratio_mean": 1.05,
+   "main_share_mean": 0.443,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 97,
+    "broken": 2,
+    "off_street": 1
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.96,
+   "valid_ci": [
+    0.902,
+    0.984
+   ],
+   "ratio_median": 1.018,
+   "ratio_mean": 1.043,
+   "main_share_mean": 0.175,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 96,
+    "off_street": 2,
+    "endpoint_missing": 1,
+    "broken": 1
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.96,
+   "valid_ci": [
+    0.902,
+    0.984
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.017,
+   "main_share_mean": 0.13,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 95,
+    "broken": 2,
+    "endpoint_missing": 1,
+    "off_street": 1,
+    "too_long": 1
+   }
+  }
+ },
+ "new|quiet": {
+  "all": {
+   "n": 1100,
+   "valid": 0.869,
+   "valid_ci": [
+    0.848,
+    0.888
+   ],
+   "ratio_median": 1.016,
+   "ratio_mean": 1.062,
+   "main_share_mean": 0.171,
+   "n_choice": 468,
+   "followed": 0.408,
+   "followed_ci": [
+    0.365,
+    0.453
+   ],
+   "followed_valid": 0.484,
+   "main_share_choice": 0.309,
+   "kinds": {
+    "ok": 741,
+    "ignored_request": 204,
+    "broken": 86,
+    "off_street": 40,
+    "endpoint_missing": 18,
+    "too_long": 11
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.878,
+   "valid_ci": [
+    0.846,
+    0.904
+   ],
+   "ratio_median": 1.015,
+   "ratio_mean": 1.058,
+   "main_share_mean": 0.176,
+   "n_choice": 218,
+   "followed": 0.372,
+   "followed_ci": [
+    0.31,
+    0.437
+   ],
+   "followed_valid": 0.426,
+   "main_share_choice": 0.32,
+   "kinds": {
+    "ok": 327,
+    "ignored_request": 109,
+    "broken": 38,
+    "off_street": 14,
+    "endpoint_missing": 9,
+    "too_long": 3
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.855,
+   "valid_ci": [
+    0.8,
+    0.897
+   ],
+   "ratio_median": 1.018,
+   "ratio_mean": 1.052,
+   "main_share_mean": 0.077,
+   "n_choice": 59,
+   "followed": 0.492,
+   "followed_ci": [
+    0.368,
+    0.616
+   ],
+   "followed_valid": 0.558,
+   "main_share_choice": 0.209,
+   "kinds": {
+    "ok": 148,
+    "ignored_request": 23,
+    "broken": 21,
+    "off_street": 7,
+    "endpoint_missing": 1
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.895,
+   "valid_ci": [
+    0.845,
+    0.93
+   ],
+   "ratio_median": 1.012,
+   "ratio_mean": 1.074,
+   "main_share_mean": 0.164,
+   "n_choice": 100,
+   "followed": 0.43,
+   "followed_ci": [
+    0.337,
+    0.528
+   ],
+   "followed_valid": 0.5,
+   "main_share_choice": 0.27,
+   "kinds": {
+    "ok": 133,
+    "ignored_request": 43,
+    "broken": 10,
+    "endpoint_missing": 5,
+    "off_street": 6,
+    "too_long": 3
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.787,
+   "valid_ci": [
+    0.737,
+    0.829
+   ],
+   "ratio_median": 1.019,
+   "ratio_mean": 1.064,
+   "main_share_mean": 0.128,
+   "n_choice": 100,
+   "followed": 0.32,
+   "followed_ci": [
+    0.237,
+    0.417
+   ],
+   "followed_valid": 0.457,
+   "main_share_choice": 0.305,
+   "kinds": {
+    "ok": 194,
+    "off_street": 24,
+    "broken": 36,
+    "ignored_request": 38,
+    "too_long": 4,
+    "endpoint_missing": 4
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.925,
+   "valid_ci": [
+    0.895,
+    0.947
+   ],
+   "ratio_median": 1.015,
+   "ratio_mean": 1.058,
+   "main_share_mean": 0.244,
+   "n_choice": 209,
+   "followed": 0.416,
+   "followed_ci": [
+    0.352,
+    0.484
+   ],
+   "followed_valid": 0.465,
+   "main_share_choice": 0.356,
+   "kinds": {
+    "ok": 266,
+    "ignored_request": 100,
+    "broken": 19,
+    "endpoint_missing": 8,
+    "off_street": 3,
+    "too_long": 4
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 0.93,
+   "valid_ci": [
+    0.863,
+    0.966
+   ],
+   "ratio_median": 1.004,
+   "ratio_mean": 1.075,
+   "main_share_mean": 0.276,
+   "n_choice": 49,
+   "followed": 0.408,
+   "followed_ci": [
+    0.282,
+    0.548
+   ],
+   "followed_valid": 0.455,
+   "main_share_choice": 0.413,
+   "kinds": {
+    "ignored_request": 24,
+    "broken": 7,
+    "ok": 68,
+    "too_long": 1
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.89,
+   "valid_ci": [
+    0.814,
+    0.937
+   ],
+   "ratio_median": 1.018,
+   "ratio_mean": 1.095,
+   "main_share_mean": 0.217,
+   "n_choice": 65,
+   "followed": 0.431,
+   "followed_ci": [
+    0.318,
+    0.552
+   ],
+   "followed_valid": 0.491,
+   "main_share_choice": 0.276,
+   "kinds": {
+    "ignored_request": 29,
+    "broken": 5,
+    "ok": 58,
+    "too_long": 2,
+    "off_street": 2,
+    "endpoint_missing": 4
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.83,
+   "valid_ci": [
+    0.745,
+    0.891
+   ],
+   "ratio_median": 1.018,
+   "ratio_mean": 1.054,
+   "main_share_mean": 0.034,
+   "n_choice": 18,
+   "followed": 0.556,
+   "followed_ci": [
+    0.337,
+    0.754
+   ],
+   "followed_valid": 0.667,
+   "main_share_choice": 0.117,
+   "kinds": {
+    "ok": 78,
+    "ignored_request": 5,
+    "broken": 13,
+    "off_street": 4
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.88,
+   "valid_ci": [
+    0.802,
+    0.93
+   ],
+   "ratio_median": 1.02,
+   "ratio_mean": 1.05,
+   "main_share_mean": 0.119,
+   "n_choice": 41,
+   "followed": 0.463,
+   "followed_ci": [
+    0.321,
+    0.613
+   ],
+   "followed_valid": 0.514,
+   "main_share_choice": 0.247,
+   "kinds": {
+    "ok": 70,
+    "ignored_request": 18,
+    "broken": 8,
+    "off_street": 3,
+    "endpoint_missing": 1
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.75,
+   "valid_ci": [
+    0.657,
+    0.825
+   ],
+   "ratio_median": 1.015,
+   "ratio_mean": 1.064,
+   "main_share_mean": 0.074,
+   "n_choice": 24,
+   "followed": 0.458,
+   "followed_ci": [
+    0.279,
+    0.649
+   ],
+   "followed_valid": 0.786,
+   "main_share_choice": 0.203,
+   "kinds": {
+    "ok": 71,
+    "off_street": 10,
+    "broken": 12,
+    "too_long": 1,
+    "ignored_request": 3,
+    "endpoint_missing": 3
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.7,
+   "valid_ci": [
+    0.604,
+    0.781
+   ],
+   "ratio_median": 1.019,
+   "ratio_mean": 1.072,
+   "main_share_mean": 0.201,
+   "n_choice": 46,
+   "followed": 0.174,
+   "followed_ci": [
+    0.091,
+    0.307
+   ],
+   "followed_valid": 0.267,
+   "main_share_choice": 0.368,
+   "kinds": {
+    "ok": 46,
+    "off_street": 11,
+    "broken": 19,
+    "ignored_request": 22,
+    "too_long": 2
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 0.89,
+   "valid_ci": [
+    0.814,
+    0.937
+   ],
+   "ratio_median": 1.011,
+   "ratio_mean": 1.036,
+   "main_share_mean": 0.391,
+   "n_choice": 59,
+   "followed": 0.153,
+   "followed_ci": [
+    0.082,
+    0.265
+   ],
+   "followed_valid": 0.173,
+   "main_share_choice": 0.512,
+   "kinds": {
+    "ok": 46,
+    "ignored_request": 43,
+    "broken": 7,
+    "endpoint_missing": 3,
+    "off_street": 1
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 0.9,
+   "valid_ci": [
+    0.826,
+    0.945
+   ],
+   "ratio_median": 1.008,
+   "ratio_mean": 1.054,
+   "main_share_mean": 0.111,
+   "n_choice": 35,
+   "followed": 0.429,
+   "followed_ci": [
+    0.28,
+    0.591
+   ],
+   "followed_valid": 0.517,
+   "main_share_choice": 0.258,
+   "kinds": {
+    "ok": 75,
+    "ignored_request": 14,
+    "broken": 5,
+    "endpoint_missing": 1,
+    "off_street": 4,
+    "too_long": 1
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 0.91,
+   "valid_ci": [
+    0.838,
+    0.952
+   ],
+   "ratio_median": 1.041,
+   "ratio_mean": 1.085,
+   "main_share_mean": 0.265,
+   "n_choice": 76,
+   "followed": 0.526,
+   "followed_ci": [
+    0.416,
+    0.635
+   ],
+   "followed_valid": 0.597,
+   "main_share_choice": 0.275,
+   "kinds": {
+    "ok": 63,
+    "ignored_request": 27,
+    "broken": 3,
+    "too_long": 1,
+    "endpoint_missing": 4,
+    "off_street": 2
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.91,
+   "valid_ci": [
+    0.838,
+    0.952
+   ],
+   "ratio_median": 1.021,
+   "ratio_mean": 1.058,
+   "main_share_mean": 0.117,
+   "n_choice": 30,
+   "followed": 0.433,
+   "followed_ci": [
+    0.274,
+    0.608
+   ],
+   "followed_valid": 0.5,
+   "main_share_choice": 0.287,
+   "kinds": {
+    "ok": 77,
+    "broken": 5,
+    "ignored_request": 13,
+    "off_street": 3,
+    "endpoint_missing": 1,
+    "too_long": 1
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.97,
+   "valid_ci": [
+    0.915,
+    0.99
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.037,
+   "main_share_mean": 0.059,
+   "n_choice": 25,
+   "followed": 0.72,
+   "followed_ci": [
+    0.524,
+    0.857
+   ],
+   "followed_valid": 0.75,
+   "main_share_choice": 0.134,
+   "kinds": {
+    "ok": 89,
+    "broken": 2,
+    "too_long": 2,
+    "ignored_request": 6,
+    "endpoint_missing": 1
+   }
+  }
+ },
+ "new|main": {
+  "all": {
+   "n": 1100,
+   "valid": 0.9,
+   "valid_ci": [
+    0.881,
+    0.916
+   ],
+   "ratio_median": 1.018,
+   "ratio_mean": 1.069,
+   "main_share_mean": 0.376,
+   "n_choice": 632,
+   "followed": 0.38,
+   "followed_ci": [
+    0.343,
+    0.418
+   ],
+   "followed_valid": 0.423,
+   "main_share_choice": 0.44,
+   "kinds": {
+    "ok": 640,
+    "ignored_request": 327,
+    "broken": 64,
+    "too_long": 23,
+    "off_street": 33,
+    "endpoint_missing": 13
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.91,
+   "valid_ci": [
+    0.882,
+    0.932
+   ],
+   "ratio_median": 1.017,
+   "ratio_mean": 1.063,
+   "main_share_mean": 0.362,
+   "n_choice": 280,
+   "followed": 0.357,
+   "followed_ci": [
+    0.303,
+    0.415
+   ],
+   "followed_valid": 0.392,
+   "main_share_choice": 0.428,
+   "kinds": {
+    "ok": 294,
+    "ignored_request": 155,
+    "broken": 25,
+    "too_long": 6,
+    "off_street": 12,
+    "endpoint_missing": 8
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.89,
+   "valid_ci": [
+    0.839,
+    0.926
+   ],
+   "ratio_median": 1.024,
+   "ratio_mean": 1.06,
+   "main_share_mean": 0.263,
+   "n_choice": 100,
+   "followed": 0.4,
+   "followed_ci": [
+    0.309,
+    0.498
+   ],
+   "followed_valid": 0.44,
+   "main_share_choice": 0.391,
+   "kinds": {
+    "ok": 125,
+    "ignored_request": 51,
+    "broken": 18,
+    "too_long": 2,
+    "off_street": 4
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.925,
+   "valid_ci": [
+    0.88,
+    0.954
+   ],
+   "ratio_median": 1.02,
+   "ratio_mean": 1.074,
+   "main_share_mean": 0.364,
+   "n_choice": 127,
+   "followed": 0.331,
+   "followed_ci": [
+    0.255,
+    0.416
+   ],
+   "followed_valid": 0.359,
+   "main_share_choice": 0.428,
+   "kinds": {
+    "ok": 106,
+    "ignored_request": 75,
+    "endpoint_missing": 6,
+    "broken": 4,
+    "too_long": 4,
+    "off_street": 5
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.833,
+   "valid_ci": [
+    0.787,
+    0.871
+   ],
+   "ratio_median": 1.026,
+   "ratio_mean": 1.088,
+   "main_share_mean": 0.294,
+   "n_choice": 155,
+   "followed": 0.368,
+   "followed_ci": [
+    0.296,
+    0.446
+   ],
+   "followed_valid": 0.452,
+   "main_share_choice": 0.387,
+   "kinds": {
+    "broken": 28,
+    "off_street": 20,
+    "ok": 171,
+    "ignored_request": 69,
+    "too_long": 10,
+    "endpoint_missing": 2
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.943,
+   "valid_ci": [
+    0.915,
+    0.961
+   ],
+   "ratio_median": 1.012,
+   "ratio_mean": 1.057,
+   "main_share_mean": 0.488,
+   "n_choice": 250,
+   "followed": 0.404,
+   "followed_ci": [
+    0.345,
+    0.466
+   ],
+   "followed_valid": 0.433,
+   "main_share_choice": 0.494,
+   "kinds": {
+    "ok": 238,
+    "ignored_request": 132,
+    "off_street": 4,
+    "broken": 14,
+    "endpoint_missing": 5,
+    "too_long": 7
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 0.93,
+   "valid_ci": [
+    0.863,
+    0.966
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.071,
+   "main_share_mean": 0.537,
+   "n_choice": 60,
+   "followed": 0.367,
+   "followed_ci": [
+    0.256,
+    0.493
+   ],
+   "followed_valid": 0.407,
+   "main_share_choice": 0.509,
+   "kinds": {
+    "ok": 58,
+    "ignored_request": 32,
+    "endpoint_missing": 2,
+    "broken": 5,
+    "too_long": 3
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.92,
+   "valid_ci": [
+    0.85,
+    0.959
+   ],
+   "ratio_median": 1.022,
+   "ratio_mean": 1.077,
+   "main_share_mean": 0.481,
+   "n_choice": 81,
+   "followed": 0.333,
+   "followed_ci": [
+    0.24,
+    0.441
+   ],
+   "followed_valid": 0.36,
+   "main_share_choice": 0.464,
+   "kinds": {
+    "ignored_request": 48,
+    "ok": 41,
+    "too_long": 3,
+    "off_street": 3,
+    "endpoint_missing": 4,
+    "broken": 1
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.86,
+   "valid_ci": [
+    0.779,
+    0.915
+   ],
+   "ratio_median": 1.021,
+   "ratio_mean": 1.051,
+   "main_share_mean": 0.147,
+   "n_choice": 40,
+   "followed": 0.325,
+   "followed_ci": [
+    0.201,
+    0.48
+   ],
+   "followed_valid": 0.361,
+   "main_share_choice": 0.317,
+   "kinds": {
+    "ok": 63,
+    "ignored_request": 23,
+    "broken": 10,
+    "off_street": 4
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.92,
+   "valid_ci": [
+    0.85,
+    0.959
+   ],
+   "ratio_median": 1.029,
+   "ratio_mean": 1.069,
+   "main_share_mean": 0.372,
+   "n_choice": 60,
+   "followed": 0.45,
+   "followed_ci": [
+    0.331,
+    0.575
+   ],
+   "followed_valid": 0.491,
+   "main_share_choice": 0.44,
+   "kinds": {
+    "ok": 62,
+    "ignored_request": 28,
+    "broken": 8,
+    "too_long": 2
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.81,
+   "valid_ci": [
+    0.722,
+    0.875
+   ],
+   "ratio_median": 1.022,
+   "ratio_mean": 1.087,
+   "main_share_mean": 0.242,
+   "n_choice": 44,
+   "followed": 0.409,
+   "followed_ci": [
+    0.277,
+    0.556
+   ],
+   "followed_valid": 0.5,
+   "main_share_choice": 0.328,
+   "kinds": {
+    "ok": 60,
+    "off_street": 10,
+    "ignored_request": 18,
+    "broken": 8,
+    "too_long": 3,
+    "endpoint_missing": 1
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.76,
+   "valid_ci": [
+    0.668,
+    0.833
+   ],
+   "ratio_median": 1.036,
+   "ratio_mean": 1.102,
+   "main_share_mean": 0.398,
+   "n_choice": 58,
+   "followed": 0.414,
+   "followed_ci": [
+    0.296,
+    0.542
+   ],
+   "followed_valid": 0.558,
+   "main_share_choice": 0.481,
+   "kinds": {
+    "broken": 15,
+    "off_street": 8,
+    "ok": 54,
+    "ignored_request": 19,
+    "too_long": 3,
+    "endpoint_missing": 1
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 0.92,
+   "valid_ci": [
+    0.85,
+    0.959
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.044,
+   "main_share_mean": 0.546,
+   "n_choice": 53,
+   "followed": 0.34,
+   "followed_ci": [
+    0.227,
+    0.474
+   ],
+   "followed_valid": 0.383,
+   "main_share_choice": 0.496,
+   "kinds": {
+    "ok": 63,
+    "ignored_request": 29,
+    "off_street": 3,
+    "broken": 3,
+    "endpoint_missing": 2
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 0.93,
+   "valid_ci": [
+    0.863,
+    0.966
+   ],
+   "ratio_median": 1.01,
+   "ratio_mean": 1.072,
+   "main_share_mean": 0.249,
+   "n_choice": 46,
+   "followed": 0.326,
+   "followed_ci": [
+    0.209,
+    0.47
+   ],
+   "followed_valid": 0.357,
+   "main_share_choice": 0.364,
+   "kinds": {
+    "ok": 65,
+    "ignored_request": 27,
+    "endpoint_missing": 2,
+    "broken": 3,
+    "too_long": 1,
+    "off_street": 2
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 0.96,
+   "valid_ci": [
+    0.902,
+    0.984
+   ],
+   "ratio_median": 1.027,
+   "ratio_mean": 1.061,
+   "main_share_mean": 0.635,
+   "n_choice": 79,
+   "followed": 0.481,
+   "followed_ci": [
+    0.374,
+    0.589
+   ],
+   "followed_valid": 0.494,
+   "main_share_choice": 0.614,
+   "kinds": {
+    "ignored_request": 39,
+    "ok": 56,
+    "broken": 2,
+    "off_street": 1,
+    "endpoint_missing": 1,
+    "too_long": 1
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.93,
+   "valid_ci": [
+    0.863,
+    0.966
+   ],
+   "ratio_median": 1.023,
+   "ratio_mean": 1.076,
+   "main_share_mean": 0.253,
+   "n_choice": 53,
+   "followed": 0.283,
+   "followed_ci": [
+    0.18,
+    0.416
+   ],
+   "followed_valid": 0.319,
+   "main_share_choice": 0.347,
+   "kinds": {
+    "ok": 57,
+    "ignored_request": 32,
+    "too_long": 4,
+    "broken": 5,
+    "off_street": 2
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.96,
+   "valid_ci": [
+    0.902,
+    0.984
+   ],
+   "ratio_median": 1.006,
+   "ratio_mean": 1.054,
+   "main_share_mean": 0.24,
+   "n_choice": 58,
+   "followed": 0.397,
+   "followed_ci": [
+    0.281,
+    0.525
+   ],
+   "followed_valid": 0.418,
+   "main_share_choice": 0.31,
+   "kinds": {
+    "ok": 61,
+    "broken": 4,
+    "ignored_request": 32,
+    "too_long": 3
+   }
+  }
+ },
+ "new best-of-4|any": {
+  "all": {
+   "n": 1100,
+   "valid": 0.98,
+   "valid_ci": [
+    0.97,
+    0.987
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.006,
+   "main_share_mean": 0.262,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 1078,
+    "broken": 13,
+    "endpoint_missing": 2,
+    "off_street": 7
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.986,
+   "valid_ci": [
+    0.971,
+    0.993
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.007,
+   "main_share_mean": 0.262,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 493,
+    "broken": 6,
+    "endpoint_missing": 1
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.97,
+   "valid_ci": [
+    0.936,
+    0.986
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.01,
+   "main_share_mean": 0.156,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 194,
+    "broken": 6
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.995,
+   "valid_ci": [
+    0.972,
+    0.999
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.006,
+   "main_share_mean": 0.266,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 199,
+    "endpoint_missing": 1
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.96,
+   "valid_ci": [
+    0.931,
+    0.977
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.006,
+   "main_share_mean": 0.198,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 288,
+    "off_street": 7,
+    "broken": 5
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.993,
+   "valid_ci": [
+    0.978,
+    0.997
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.004,
+   "main_share_mean": 0.359,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 397,
+    "broken": 2,
+    "endpoint_missing": 1
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.005,
+   "main_share_mean": 0.393,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.99,
+   "valid_ci": [
+    0.946,
+    0.998
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.01,
+   "main_share_mean": 0.35,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 99,
+    "endpoint_missing": 1
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.97,
+   "valid_ci": [
+    0.915,
+    0.99
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.01,
+   "main_share_mean": 0.071,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 97,
+    "broken": 3
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.97,
+   "valid_ci": [
+    0.915,
+    0.99
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.01,
+   "main_share_mean": 0.241,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 97,
+    "broken": 3
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.97,
+   "valid_ci": [
+    0.915,
+    0.99
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.003,
+   "main_share_mean": 0.154,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 97,
+    "broken": 1,
+    "off_street": 2
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.92,
+   "valid_ci": [
+    0.85,
+    0.959
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.009,
+   "main_share_mean": 0.259,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 92,
+    "off_street": 4,
+    "broken": 4
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.002,
+   "main_share_mean": 0.461,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.003,
+   "main_share_mean": 0.182,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.008,
+   "main_share_mean": 0.456,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 100
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.99,
+   "valid_ci": [
+    0.946,
+    0.998
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.006,
+   "main_share_mean": 0.184,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 99,
+    "off_street": 1
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.97,
+   "valid_ci": [
+    0.915,
+    0.99
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.002,
+   "main_share_mean": 0.12,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 97,
+    "broken": 2,
+    "endpoint_missing": 1
+   }
+  }
+ },
+ "new best-of-4|quiet": {
+  "all": {
+   "n": 1100,
+   "valid": 0.968,
+   "valid_ci": [
+    0.956,
+    0.977
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.047,
+   "main_share_mean": 0.141,
+   "n_choice": 468,
+   "followed": 0.677,
+   "followed_ci": [
+    0.634,
+    0.718
+   ],
+   "followed_valid": 0.698,
+   "main_share_choice": 0.236,
+   "kinds": {
+    "ok": 919,
+    "ignored_request": 137,
+    "broken": 23,
+    "off_street": 8,
+    "too_long": 9,
+    "endpoint_missing": 4
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.97,
+   "valid_ci": [
+    0.951,
+    0.982
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.044,
+   "main_share_mean": 0.146,
+   "n_choice": 218,
+   "followed": 0.624,
+   "followed_ci": [
+    0.558,
+    0.685
+   ],
+   "followed_valid": 0.642,
+   "main_share_choice": 0.249,
+   "kinds": {
+    "ok": 405,
+    "ignored_request": 76,
+    "broken": 12,
+    "off_street": 1,
+    "too_long": 4,
+    "endpoint_missing": 2
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.945,
+   "valid_ci": [
+    0.904,
+    0.969
+   ],
+   "ratio_median": 1.006,
+   "ratio_mean": 1.033,
+   "main_share_mean": 0.064,
+   "n_choice": 59,
+   "followed": 0.763,
+   "followed_ci": [
+    0.64,
+    0.853
+   ],
+   "followed_valid": 0.804,
+   "main_share_choice": 0.142,
+   "kinds": {
+    "ok": 178,
+    "ignored_request": 11,
+    "broken": 11
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.99,
+   "valid_ci": [
+    0.964,
+    0.997
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.055,
+   "main_share_mean": 0.128,
+   "n_choice": 100,
+   "followed": 0.69,
+   "followed_ci": [
+    0.594,
+    0.772
+   ],
+   "followed_valid": 0.697,
+   "main_share_choice": 0.203,
+   "kinds": {
+    "ok": 165,
+    "ignored_request": 30,
+    "off_street": 1,
+    "too_long": 3,
+    "endpoint_missing": 1
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.95,
+   "valid_ci": [
+    0.919,
+    0.969
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.046,
+   "main_share_mean": 0.106,
+   "n_choice": 100,
+   "followed": 0.64,
+   "followed_ci": [
+    0.542,
+    0.727
+   ],
+   "followed_valid": 0.674,
+   "main_share_choice": 0.216,
+   "kinds": {
+    "ok": 252,
+    "ignored_request": 31,
+    "off_street": 6,
+    "broken": 8,
+    "too_long": 2,
+    "endpoint_missing": 1
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.983,
+   "valid_ci": [
+    0.964,
+    0.991
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.049,
+   "main_share_mean": 0.21,
+   "n_choice": 209,
+   "followed": 0.665,
+   "followed_ci": [
+    0.599,
+    0.726
+   ],
+   "followed_valid": 0.681,
+   "main_share_choice": 0.288,
+   "kinds": {
+    "ok": 324,
+    "ignored_request": 65,
+    "broken": 4,
+    "endpoint_missing": 2,
+    "too_long": 4,
+    "off_street": 1
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.063,
+   "main_share_mean": 0.243,
+   "n_choice": 49,
+   "followed": 0.714,
+   "followed_ci": [
+    0.576,
+    0.822
+   ],
+   "followed_valid": 0.714,
+   "main_share_choice": 0.328,
+   "kinds": {
+    "ignored_request": 14,
+    "ok": 85,
+    "too_long": 1
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.99,
+   "valid_ci": [
+    0.946,
+    0.998
+   ],
+   "ratio_median": 1.019,
+   "ratio_mean": 1.065,
+   "main_share_mean": 0.167,
+   "n_choice": 65,
+   "followed": 0.692,
+   "followed_ci": [
+    0.572,
+    0.791
+   ],
+   "followed_valid": 0.703,
+   "main_share_choice": 0.213,
+   "kinds": {
+    "ignored_request": 19,
+    "ok": 78,
+    "too_long": 2,
+    "endpoint_missing": 1
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.94,
+   "valid_ci": [
+    0.875,
+    0.972
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.024,
+   "main_share_mean": 0.027,
+   "n_choice": 18,
+   "followed": 0.833,
+   "followed_ci": [
+    0.608,
+    0.942
+   ],
+   "followed_valid": 0.833,
+   "main_share_choice": 0.073,
+   "kinds": {
+    "ok": 91,
+    "ignored_request": 3,
+    "broken": 6
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.95,
+   "valid_ci": [
+    0.888,
+    0.978
+   ],
+   "ratio_median": 1.013,
+   "ratio_mean": 1.042,
+   "main_share_mean": 0.1,
+   "n_choice": 41,
+   "followed": 0.732,
+   "followed_ci": [
+    0.581,
+    0.843
+   ],
+   "followed_valid": 0.789,
+   "main_share_choice": 0.175,
+   "kinds": {
+    "ok": 87,
+    "ignored_request": 8,
+    "broken": 5
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.94,
+   "valid_ci": [
+    0.875,
+    0.972
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.037,
+   "main_share_mean": 0.074,
+   "n_choice": 24,
+   "followed": 0.667,
+   "followed_ci": [
+    0.467,
+    0.82
+   ],
+   "followed_valid": 0.727,
+   "main_share_choice": 0.198,
+   "kinds": {
+    "ok": 88,
+    "broken": 3,
+    "ignored_request": 6,
+    "endpoint_missing": 1,
+    "off_street": 2
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.92,
+   "valid_ci": [
+    0.85,
+    0.959
+   ],
+   "ratio_median": 1.01,
+   "ratio_mean": 1.063,
+   "main_share_mean": 0.159,
+   "n_choice": 46,
+   "followed": 0.522,
+   "followed_ci": [
+    0.381,
+    0.659
+   ],
+   "followed_valid": 0.558,
+   "main_share_choice": 0.259,
+   "kinds": {
+    "ok": 72,
+    "ignored_request": 19,
+    "off_street": 3,
+    "broken": 5,
+    "too_long": 1
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 0.98,
+   "valid_ci": [
+    0.93,
+    0.994
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.041,
+   "main_share_mean": 0.341,
+   "n_choice": 59,
+   "followed": 0.373,
+   "followed_ci": [
+    0.261,
+    0.5
+   ],
+   "followed_valid": 0.386,
+   "main_share_choice": 0.433,
+   "kinds": {
+    "ok": 62,
+    "ignored_request": 35,
+    "broken": 1,
+    "endpoint_missing": 1,
+    "too_long": 1
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 0.99,
+   "valid_ci": [
+    0.946,
+    0.998
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.046,
+   "main_share_mean": 0.089,
+   "n_choice": 35,
+   "followed": 0.686,
+   "followed_ci": [
+    0.52,
+    0.814
+   ],
+   "followed_valid": 0.686,
+   "main_share_choice": 0.184,
+   "kinds": {
+    "ok": 87,
+    "ignored_request": 11,
+    "off_street": 1,
+    "too_long": 1
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 0.98,
+   "valid_ci": [
+    0.93,
+    0.994
+   ],
+   "ratio_median": 1.046,
+   "ratio_mean": 1.076,
+   "main_share_mean": 0.206,
+   "n_choice": 76,
+   "followed": 0.803,
+   "followed_ci": [
+    0.7,
+    0.877
+   ],
+   "followed_valid": 0.824,
+   "main_share_choice": 0.207,
+   "kinds": {
+    "ok": 84,
+    "ignored_request": 13,
+    "broken": 1,
+    "off_street": 1,
+    "too_long": 1
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.99,
+   "valid_ci": [
+    0.946,
+    0.998
+   ],
+   "ratio_median": 1.006,
+   "ratio_mean": 1.039,
+   "main_share_mean": 0.086,
+   "n_choice": 30,
+   "followed": 0.8,
+   "followed_ci": [
+    0.627,
+    0.905
+   ],
+   "followed_valid": 0.8,
+   "main_share_choice": 0.168,
+   "kinds": {
+    "ok": 92,
+    "off_street": 1,
+    "ignored_request": 6,
+    "too_long": 1
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.97,
+   "valid_ci": [
+    0.915,
+    0.99
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.017,
+   "main_share_mean": 0.047,
+   "n_choice": 25,
+   "followed": 0.84,
+   "followed_ci": [
+    0.653,
+    0.936
+   ],
+   "followed_valid": 0.875,
+   "main_share_choice": 0.109,
+   "kinds": {
+    "ok": 93,
+    "broken": 2,
+    "too_long": 1,
+    "ignored_request": 3,
+    "endpoint_missing": 1
+   }
+  }
+ },
+ "new best-of-4|main": {
+  "all": {
+   "n": 1100,
+   "valid": 0.977,
+   "valid_ci": [
+    0.967,
+    0.985
+   ],
+   "ratio_median": 1.013,
+   "ratio_mean": 1.056,
+   "main_share_mean": 0.428,
+   "n_choice": 632,
+   "followed": 0.66,
+   "followed_ci": [
+    0.622,
+    0.696
+   ],
+   "followed_valid": 0.677,
+   "main_share_choice": 0.534,
+   "kinds": {
+    "ok": 864,
+    "ignored_request": 199,
+    "broken": 16,
+    "too_long": 12,
+    "off_street": 7,
+    "endpoint_missing": 2
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.98,
+   "valid_ci": [
+    0.964,
+    0.989
+   ],
+   "ratio_median": 1.01,
+   "ratio_mean": 1.046,
+   "main_share_mean": 0.412,
+   "n_choice": 280,
+   "followed": 0.6,
+   "followed_ci": [
+    0.542,
+    0.656
+   ],
+   "followed_valid": 0.611,
+   "main_share_choice": 0.515,
+   "kinds": {
+    "ok": 380,
+    "ignored_request": 107,
+    "broken": 9,
+    "too_long": 3,
+    "off_street": 1
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.955,
+   "valid_ci": [
+    0.917,
+    0.976
+   ],
+   "ratio_median": 1.013,
+   "ratio_mean": 1.044,
+   "main_share_mean": 0.299,
+   "n_choice": 100,
+   "followed": 0.64,
+   "followed_ci": [
+    0.542,
+    0.727
+   ],
+   "followed_valid": 0.667,
+   "main_share_choice": 0.475,
+   "kinds": {
+    "ok": 158,
+    "ignored_request": 32,
+    "broken": 9,
+    "too_long": 1
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.995,
+   "valid_ci": [
+    0.972,
+    0.999
+   ],
+   "ratio_median": 1.013,
+   "ratio_mean": 1.05,
+   "main_share_mean": 0.43,
+   "n_choice": 127,
+   "followed": 0.559,
+   "followed_ci": [
+    0.472,
+    0.642
+   ],
+   "followed_valid": 0.563,
+   "main_share_choice": 0.518,
+   "kinds": {
+    "ok": 144,
+    "ignored_request": 55,
+    "off_street": 1
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.963,
+   "valid_ci": [
+    0.936,
+    0.979
+   ],
+   "ratio_median": 1.012,
+   "ratio_mean": 1.067,
+   "main_share_mean": 0.327,
+   "n_choice": 155,
+   "followed": 0.652,
+   "followed_ci": [
+    0.574,
+    0.722
+   ],
+   "followed_valid": 0.682,
+   "main_share_choice": 0.456,
+   "kinds": {
+    "ok": 237,
+    "off_street": 6,
+    "ignored_request": 47,
+    "broken": 4,
+    "too_long": 5,
+    "endpoint_missing": 1
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.99,
+   "valid_ci": [
+    0.975,
+    0.996
+   ],
+   "ratio_median": 1.016,
+   "ratio_mean": 1.056,
+   "main_share_mean": 0.562,
+   "n_choice": 250,
+   "followed": 0.724,
+   "followed_ci": [
+    0.666,
+    0.776
+   ],
+   "followed_valid": 0.736,
+   "main_share_choice": 0.611,
+   "kinds": {
+    "ok": 325,
+    "ignored_request": 65,
+    "too_long": 6,
+    "broken": 3,
+    "endpoint_missing": 1
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 0.98,
+   "valid_ci": [
+    0.93,
+    0.994
+   ],
+   "ratio_median": 1.012,
+   "ratio_mean": 1.073,
+   "main_share_mean": 0.599,
+   "n_choice": 60,
+   "followed": 0.733,
+   "followed_ci": [
+    0.61,
+    0.829
+   ],
+   "followed_valid": 0.759,
+   "main_share_choice": 0.626,
+   "kinds": {
+    "ok": 82,
+    "ignored_request": 14,
+    "broken": 1,
+    "too_long": 2,
+    "endpoint_missing": 1
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.99,
+   "valid_ci": [
+    0.946,
+    0.998
+   ],
+   "ratio_median": 1.028,
+   "ratio_mean": 1.064,
+   "main_share_mean": 0.588,
+   "n_choice": 81,
+   "followed": 0.605,
+   "followed_ci": [
+    0.496,
+    0.704
+   ],
+   "followed_valid": 0.613,
+   "main_share_choice": 0.585,
+   "kinds": {
+    "ignored_request": 31,
+    "ok": 68,
+    "off_street": 1
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.94,
+   "valid_ci": [
+    0.875,
+    0.972
+   ],
+   "ratio_median": 1.003,
+   "ratio_mean": 1.033,
+   "main_share_mean": 0.182,
+   "n_choice": 40,
+   "followed": 0.55,
+   "followed_ci": [
+    0.398,
+    0.693
+   ],
+   "followed_valid": 0.595,
+   "main_share_choice": 0.422,
+   "kinds": {
+    "ok": 79,
+    "ignored_request": 15,
+    "broken": 6
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.97,
+   "valid_ci": [
+    0.915,
+    0.99
+   ],
+   "ratio_median": 1.021,
+   "ratio_mean": 1.055,
+   "main_share_mean": 0.413,
+   "n_choice": 60,
+   "followed": 0.7,
+   "followed_ci": [
+    0.575,
+    0.801
+   ],
+   "followed_valid": 0.712,
+   "main_share_choice": 0.507,
+   "kinds": {
+    "ok": 79,
+    "ignored_request": 17,
+    "broken": 3,
+    "too_long": 1
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.98,
+   "valid_ci": [
+    0.93,
+    0.994
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.07,
+   "main_share_mean": 0.266,
+   "n_choice": 44,
+   "followed": 0.75,
+   "followed_ci": [
+    0.606,
+    0.854
+   ],
+   "followed_valid": 0.767,
+   "main_share_choice": 0.399,
+   "kinds": {
+    "ok": 85,
+    "ignored_request": 10,
+    "too_long": 3,
+    "off_street": 2
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.92,
+   "valid_ci": [
+    0.85,
+    0.959
+   ],
+   "ratio_median": 1.032,
+   "ratio_mean": 1.085,
+   "main_share_mean": 0.423,
+   "n_choice": 58,
+   "followed": 0.655,
+   "followed_ci": [
+    0.527,
+    0.764
+   ],
+   "followed_valid": 0.717,
+   "main_share_choice": 0.526,
+   "kinds": {
+    "ok": 75,
+    "off_street": 3,
+    "ignored_request": 15,
+    "broken": 4,
+    "too_long": 2,
+    "endpoint_missing": 1
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.039,
+   "main_share_mean": 0.593,
+   "n_choice": 53,
+   "followed": 0.623,
+   "followed_ci": [
+    0.488,
+    0.741
+   ],
+   "followed_valid": 0.623,
+   "main_share_choice": 0.583,
+   "kinds": {
+    "ok": 78,
+    "ignored_request": 20,
+    "too_long": 2
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.037,
+   "main_share_mean": 0.274,
+   "n_choice": 46,
+   "followed": 0.478,
+   "followed_ci": [
+    0.341,
+    0.619
+   ],
+   "followed_valid": 0.478,
+   "main_share_choice": 0.4,
+   "kinds": {
+    "ok": 76,
+    "ignored_request": 24
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 1.0,
+   "valid_ci": [
+    0.963,
+    1.0
+   ],
+   "ratio_median": 1.047,
+   "ratio_mean": 1.068,
+   "main_share_mean": 0.749,
+   "n_choice": 79,
+   "followed": 0.823,
+   "followed_ci": [
+    0.724,
+    0.891
+   ],
+   "followed_valid": 0.823,
+   "main_share_choice": 0.747,
+   "kinds": {
+    "too_long": 2,
+    "ok": 84,
+    "ignored_request": 14
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.99,
+   "valid_ci": [
+    0.946,
+    0.998
+   ],
+   "ratio_median": 1.009,
+   "ratio_mean": 1.046,
+   "main_share_mean": 0.299,
+   "n_choice": 53,
+   "followed": 0.566,
+   "followed_ci": [
+    0.433,
+    0.69
+   ],
+   "followed_valid": 0.577,
+   "main_share_choice": 0.432,
+   "kinds": {
+    "ok": 77,
+    "ignored_request": 22,
+    "off_street": 1
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.98,
+   "valid_ci": [
+    0.93,
+    0.994
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.043,
+   "main_share_mean": 0.303,
+   "n_choice": 58,
+   "followed": 0.672,
+   "followed_ci": [
+    0.544,
+    0.779
+   ],
+   "followed_valid": 0.696,
+   "main_share_choice": 0.432,
+   "kinds": {
+    "ok": 81,
+    "broken": 2,
+    "ignored_request": 17
+   }
+  }
+ },
+ "old|any": {
+  "all": {
+   "n": 1100,
+   "valid": 0.865,
+   "valid_ci": [
+    0.844,
+    0.884
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.035,
+   "main_share_mean": 0.283,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 949,
+    "broken": 79,
+    "off_street": 48,
+    "endpoint_missing": 21,
+    "too_long": 3
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.87,
+   "valid_ci": [
+    0.838,
+    0.897
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.031,
+   "main_share_mean": 0.281,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 434,
+    "broken": 38,
+    "off_street": 16,
+    "endpoint_missing": 11,
+    "too_long": 1
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.845,
+   "valid_ci": [
+    0.788,
+    0.889
+   ],
+   "ratio_median": 1.011,
+   "ratio_mean": 1.039,
+   "main_share_mean": 0.163,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 169,
+    "broken": 24,
+    "off_street": 7
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.88,
+   "valid_ci": [
+    0.828,
+    0.918
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.032,
+   "main_share_mean": 0.286,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 175,
+    "broken": 12,
+    "endpoint_missing": 8,
+    "off_street": 4,
+    "too_long": 1
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.78,
+   "valid_ci": [
+    0.73,
+    0.823
+   ],
+   "ratio_median": 1.016,
+   "ratio_mean": 1.044,
+   "main_share_mean": 0.232,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "broken": 31,
+    "ok": 234,
+    "off_street": 30,
+    "endpoint_missing": 5
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.932,
+   "valid_ci": [
+    0.904,
+    0.953
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.03,
+   "main_share_mean": 0.368,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 371,
+    "broken": 12,
+    "off_street": 7,
+    "endpoint_missing": 8,
+    "too_long": 2
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 0.94,
+   "valid_ci": [
+    0.875,
+    0.972
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.028,
+   "main_share_mean": 0.405,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 94,
+    "broken": 4,
+    "endpoint_missing": 1,
+    "off_street": 1
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.89,
+   "valid_ci": [
+    0.814,
+    0.937
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.035,
+   "main_share_mean": 0.378,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 88,
+    "endpoint_missing": 5,
+    "broken": 4,
+    "too_long": 1,
+    "off_street": 2
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.79,
+   "valid_ci": [
+    0.7,
+    0.858
+   ],
+   "ratio_median": 1.011,
+   "ratio_mean": 1.041,
+   "main_share_mean": 0.074,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 79,
+    "broken": 14,
+    "off_street": 7
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.9,
+   "valid_ci": [
+    0.826,
+    0.945
+   ],
+   "ratio_median": 1.01,
+   "ratio_mean": 1.037,
+   "main_share_mean": 0.242,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 90,
+    "broken": 10
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.71,
+   "valid_ci": [
+    0.615,
+    0.79
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.034,
+   "main_share_mean": 0.172,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 71,
+    "off_street": 14,
+    "broken": 12,
+    "endpoint_missing": 3
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.69,
+   "valid_ci": [
+    0.594,
+    0.772
+   ],
+   "ratio_median": 1.019,
+   "ratio_mean": 1.051,
+   "main_share_mean": 0.332,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "broken": 18,
+    "ok": 69,
+    "off_street": 12,
+    "endpoint_missing": 1
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 0.9,
+   "valid_ci": [
+    0.826,
+    0.945
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.017,
+   "main_share_mean": 0.495,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 90,
+    "broken": 2,
+    "off_street": 5,
+    "endpoint_missing": 3
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 0.87,
+   "valid_ci": [
+    0.79,
+    0.922
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.029,
+   "main_share_mean": 0.191,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 87,
+    "broken": 8,
+    "endpoint_missing": 3,
+    "off_street": 2
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 0.95,
+   "valid_ci": [
+    0.888,
+    0.978
+   ],
+   "ratio_median": 1.021,
+   "ratio_mean": 1.044,
+   "main_share_mean": 0.444,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 95,
+    "broken": 3,
+    "endpoint_missing": 2
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.94,
+   "valid_ci": [
+    0.875,
+    0.972
+   ],
+   "ratio_median": 1.022,
+   "ratio_mean": 1.047,
+   "main_share_mean": 0.204,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 94,
+    "broken": 1,
+    "off_street": 4,
+    "endpoint_missing": 1
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.94,
+   "valid_ci": [
+    0.875,
+    0.972
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.03,
+   "main_share_mean": 0.134,
+   "n_choice": 0,
+   "followed": null,
+   "followed_ci": null,
+   "followed_valid": null,
+   "main_share_choice": null,
+   "kinds": {
+    "ok": 92,
+    "broken": 3,
+    "endpoint_missing": 2,
+    "off_street": 1,
+    "too_long": 2
+   }
+  }
+ },
+ "old+steer|quiet": {
+  "all": {
+   "n": 1100,
+   "valid": 0.742,
+   "valid_ci": [
+    0.715,
+    0.767
+   ],
+   "ratio_median": 1.016,
+   "ratio_mean": 1.048,
+   "main_share_mean": 0.188,
+   "n_choice": 468,
+   "followed": 0.303,
+   "followed_ci": [
+    0.264,
+    0.347
+   ],
+   "followed_valid": 0.44,
+   "main_share_choice": 0.351,
+   "kinds": {
+    "ok": 633,
+    "broken": 163,
+    "endpoint_missing": 42,
+    "ignored_request": 181,
+    "off_street": 79,
+    "too_long": 2
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.762,
+   "valid_ci": [
+    0.723,
+    0.797
+   ],
+   "ratio_median": 1.014,
+   "ratio_mean": 1.047,
+   "main_share_mean": 0.188,
+   "n_choice": 218,
+   "followed": 0.303,
+   "followed_ci": [
+    0.246,
+    0.367
+   ],
+   "followed_valid": 0.423,
+   "main_share_choice": 0.343,
+   "kinds": {
+    "ok": 290,
+    "broken": 73,
+    "endpoint_missing": 20,
+    "ignored_request": 90,
+    "off_street": 26,
+    "too_long": 1
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.725,
+   "valid_ci": [
+    0.659,
+    0.782
+   ],
+   "ratio_median": 1.023,
+   "ratio_mean": 1.046,
+   "main_share_mean": 0.092,
+   "n_choice": 59,
+   "followed": 0.339,
+   "followed_ci": [
+    0.231,
+    0.466
+   ],
+   "followed_valid": 0.541,
+   "main_share_choice": 0.263,
+   "kinds": {
+    "ok": 128,
+    "broken": 40,
+    "endpoint_missing": 4,
+    "ignored_request": 17,
+    "off_street": 11
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.78,
+   "valid_ci": [
+    0.718,
+    0.832
+   ],
+   "ratio_median": 1.013,
+   "ratio_mean": 1.052,
+   "main_share_mean": 0.168,
+   "n_choice": 100,
+   "followed": 0.38,
+   "followed_ci": [
+    0.291,
+    0.478
+   ],
+   "followed_valid": 0.528,
+   "main_share_choice": 0.277,
+   "kinds": {
+    "ok": 121,
+    "ignored_request": 34,
+    "broken": 20,
+    "endpoint_missing": 13,
+    "off_street": 11,
+    "too_long": 1
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.61,
+   "valid_ci": [
+    0.554,
+    0.663
+   ],
+   "ratio_median": 1.021,
+   "ratio_mean": 1.054,
+   "main_share_mean": 0.126,
+   "n_choice": 100,
+   "followed": 0.21,
+   "followed_ci": [
+    0.142,
+    0.3
+   ],
+   "followed_valid": 0.404,
+   "main_share_choice": 0.34,
+   "kinds": {
+    "broken": 57,
+    "ok": 152,
+    "off_street": 49,
+    "ignored_request": 31,
+    "endpoint_missing": 11
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.83,
+   "valid_ci": [
+    0.79,
+    0.864
+   ],
+   "ratio_median": 1.014,
+   "ratio_mean": 1.044,
+   "main_share_mean": 0.274,
+   "n_choice": 209,
+   "followed": 0.301,
+   "followed_ci": [
+    0.243,
+    0.367
+   ],
+   "followed_valid": 0.389,
+   "main_share_choice": 0.407,
+   "kinds": {
+    "broken": 46,
+    "ignored_request": 99,
+    "ok": 232,
+    "off_street": 8,
+    "endpoint_missing": 14,
+    "too_long": 1
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 0.84,
+   "valid_ci": [
+    0.756,
+    0.899
+   ],
+   "ratio_median": 1.013,
+   "ratio_mean": 1.046,
+   "main_share_mean": 0.322,
+   "n_choice": 49,
+   "followed": 0.286,
+   "followed_ci": [
+    0.178,
+    0.424
+   ],
+   "followed_valid": 0.368,
+   "main_share_choice": 0.494,
+   "kinds": {
+    "broken": 13,
+    "off_street": 1,
+    "ok": 60,
+    "ignored_request": 24,
+    "endpoint_missing": 2
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.74,
+   "valid_ci": [
+    0.646,
+    0.816
+   ],
+   "ratio_median": 1.016,
+   "ratio_mean": 1.064,
+   "main_share_mean": 0.225,
+   "n_choice": 65,
+   "followed": 0.369,
+   "followed_ci": [
+    0.262,
+    0.491
+   ],
+   "followed_valid": 0.522,
+   "main_share_choice": 0.282,
+   "kinds": {
+    "ok": 51,
+    "ignored_request": 22,
+    "broken": 8,
+    "endpoint_missing": 10,
+    "off_street": 8,
+    "too_long": 1
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.69,
+   "valid_ci": [
+    0.594,
+    0.772
+   ],
+   "ratio_median": 1.02,
+   "ratio_mean": 1.052,
+   "main_share_mean": 0.03,
+   "n_choice": 18,
+   "followed": 0.444,
+   "followed_ci": [
+    0.246,
+    0.663
+   ],
+   "followed_valid": 0.727,
+   "main_share_choice": 0.123,
+   "kinds": {
+    "ok": 66,
+    "broken": 23,
+    "ignored_request": 3,
+    "off_street": 7,
+    "endpoint_missing": 1
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.76,
+   "valid_ci": [
+    0.668,
+    0.833
+   ],
+   "ratio_median": 1.023,
+   "ratio_mean": 1.041,
+   "main_share_mean": 0.149,
+   "n_choice": 41,
+   "followed": 0.293,
+   "followed_ci": [
+    0.176,
+    0.445
+   ],
+   "followed_valid": 0.462,
+   "main_share_choice": 0.322,
+   "kinds": {
+    "ok": 62,
+    "broken": 17,
+    "endpoint_missing": 3,
+    "ignored_request": 14,
+    "off_street": 4
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.6,
+   "valid_ci": [
+    0.502,
+    0.691
+   ],
+   "ratio_median": 1.014,
+   "ratio_mean": 1.049,
+   "main_share_mean": 0.092,
+   "n_choice": 24,
+   "followed": 0.208,
+   "followed_ci": [
+    0.092,
+    0.405
+   ],
+   "followed_valid": 0.455,
+   "main_share_choice": 0.347,
+   "kinds": {
+    "ok": 54,
+    "off_street": 15,
+    "broken": 22,
+    "ignored_request": 6,
+    "endpoint_missing": 3
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.46,
+   "valid_ci": [
+    0.366,
+    0.557
+   ],
+   "ratio_median": 1.022,
+   "ratio_mean": 1.052,
+   "main_share_mean": 0.21,
+   "n_choice": 46,
+   "followed": 0.174,
+   "followed_ci": [
+    0.091,
+    0.307
+   ],
+   "followed_valid": 0.381,
+   "main_share_choice": 0.383,
+   "kinds": {
+    "broken": 27,
+    "ok": 33,
+    "off_street": 26,
+    "ignored_request": 13,
+    "endpoint_missing": 1
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 0.8,
+   "valid_ci": [
+    0.711,
+    0.867
+   ],
+   "ratio_median": 1.01,
+   "ratio_mean": 1.036,
+   "main_share_mean": 0.401,
+   "n_choice": 59,
+   "followed": 0.136,
+   "followed_ci": [
+    0.07,
+    0.245
+   ],
+   "followed_valid": 0.17,
+   "main_share_choice": 0.508,
+   "kinds": {
+    "broken": 13,
+    "ignored_request": 39,
+    "ok": 41,
+    "off_street": 4,
+    "endpoint_missing": 3
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 0.82,
+   "valid_ci": [
+    0.733,
+    0.883
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.042,
+   "main_share_mean": 0.116,
+   "n_choice": 35,
+   "followed": 0.4,
+   "followed_ci": [
+    0.256,
+    0.564
+   ],
+   "followed_valid": 0.538,
+   "main_share_choice": 0.268,
+   "kinds": {
+    "ok": 70,
+    "ignored_request": 12,
+    "broken": 12,
+    "endpoint_missing": 3,
+    "off_street": 3
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 0.78,
+   "valid_ci": [
+    0.689,
+    0.85
+   ],
+   "ratio_median": 1.043,
+   "ratio_mean": 1.066,
+   "main_share_mean": 0.311,
+   "n_choice": 76,
+   "followed": 0.395,
+   "followed_ci": [
+    0.292,
+    0.507
+   ],
+   "followed_valid": 0.526,
+   "main_share_choice": 0.325,
+   "kinds": {
+    "ok": 51,
+    "ignored_request": 27,
+    "broken": 15,
+    "endpoint_missing": 5,
+    "off_street": 2
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.77,
+   "valid_ci": [
+    0.678,
+    0.842
+   ],
+   "ratio_median": 1.022,
+   "ratio_mean": 1.058,
+   "main_share_mean": 0.102,
+   "n_choice": 30,
+   "followed": 0.267,
+   "followed_ci": [
+    0.142,
+    0.444
+   ],
+   "followed_valid": 0.4,
+   "main_share_choice": 0.289,
+   "kinds": {
+    "ok": 65,
+    "endpoint_missing": 7,
+    "ignored_request": 12,
+    "off_street": 8,
+    "broken": 8
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.9,
+   "valid_ci": [
+    0.826,
+    0.945
+   ],
+   "ratio_median": 1.004,
+   "ratio_mean": 1.031,
+   "main_share_mean": 0.083,
+   "n_choice": 25,
+   "followed": 0.44,
+   "followed_ci": [
+    0.267,
+    0.629
+   ],
+   "followed_valid": 0.55,
+   "main_share_choice": 0.239,
+   "kinds": {
+    "ok": 80,
+    "broken": 5,
+    "endpoint_missing": 4,
+    "ignored_request": 9,
+    "off_street": 1,
+    "too_long": 1
+   }
+  }
+ },
+ "old+steer|main": {
+  "all": {
+   "n": 1100,
+   "valid": 0.67,
+   "valid_ci": [
+    0.642,
+    0.697
+   ],
+   "ratio_median": 1.026,
+   "ratio_mean": 1.059,
+   "main_share_mean": 0.389,
+   "n_choice": 632,
+   "followed": 0.275,
+   "followed_ci": [
+    0.242,
+    0.311
+   ],
+   "followed_valid": 0.414,
+   "main_share_choice": 0.433,
+   "kinds": {
+    "ok": 486,
+    "broken": 247,
+    "ignored_request": 246,
+    "off_street": 69,
+    "endpoint_missing": 47,
+    "too_long": 5
+   }
+  },
+  "first_test_areas": {
+   "n": 500,
+   "valid": 0.688,
+   "valid_ci": [
+    0.646,
+    0.727
+   ],
+   "ratio_median": 1.026,
+   "ratio_mean": 1.061,
+   "main_share_mean": 0.384,
+   "n_choice": 280,
+   "followed": 0.296,
+   "followed_ci": [
+    0.246,
+    0.352
+   ],
+   "followed_valid": 0.426,
+   "main_share_choice": 0.429,
+   "kinds": {
+    "ok": 229,
+    "broken": 111,
+    "ignored_request": 112,
+    "off_street": 25,
+    "endpoint_missing": 20,
+    "too_long": 3
+   }
+  },
+  "Bengaluru (unseen areas)": {
+   "n": 200,
+   "valid": 0.58,
+   "valid_ci": [
+    0.511,
+    0.646
+   ],
+   "ratio_median": 1.036,
+   "ratio_mean": 1.058,
+   "main_share_mean": 0.259,
+   "n_choice": 100,
+   "followed": 0.25,
+   "followed_ci": [
+    0.175,
+    0.343
+   ],
+   "followed_valid": 0.424,
+   "main_share_choice": 0.343,
+   "kinds": {
+    "ok": 82,
+    "broken": 70,
+    "ignored_request": 34,
+    "off_street": 10,
+    "endpoint_missing": 4
+   }
+  },
+  "Europe (unseen cities)": {
+   "n": 200,
+   "valid": 0.745,
+   "valid_ci": [
+    0.68,
+    0.8
+   ],
+   "ratio_median": 1.034,
+   "ratio_mean": 1.072,
+   "main_share_mean": 0.38,
+   "n_choice": 127,
+   "followed": 0.323,
+   "followed_ci": [
+    0.248,
+    0.408
+   ],
+   "followed_valid": 0.432,
+   "main_share_choice": 0.449,
+   "kinds": {
+    "broken": 31,
+    "ok": 93,
+    "ignored_request": 54,
+    "endpoint_missing": 11,
+    "off_street": 9,
+    "too_long": 2
+   }
+  },
+  "Indian metros (unseen cities)": {
+   "n": 300,
+   "valid": 0.5,
+   "valid_ci": [
+    0.444,
+    0.556
+   ],
+   "ratio_median": 1.036,
+   "ratio_mean": 1.058,
+   "main_share_mean": 0.313,
+   "n_choice": 155,
+   "followed": 0.232,
+   "followed_ci": [
+    0.173,
+    0.305
+   ],
+   "followed_valid": 0.493,
+   "main_share_choice": 0.407,
+   "kinds": {
+    "broken": 102,
+    "ok": 113,
+    "endpoint_missing": 11,
+    "off_street": 37,
+    "ignored_request": 37
+   }
+  },
+  "US metros (unseen cities)": {
+   "n": 400,
+   "valid": 0.805,
+   "valid_ci": [
+    0.763,
+    0.841
+   ],
+   "ratio_median": 1.018,
+   "ratio_mean": 1.053,
+   "main_share_mean": 0.474,
+   "n_choice": 250,
+   "followed": 0.288,
+   "followed_ci": [
+    0.235,
+    0.347
+   ],
+   "followed_valid": 0.373,
+   "main_share_choice": 0.462,
+   "kinds": {
+    "ok": 198,
+    "ignored_request": 121,
+    "broken": 44,
+    "too_long": 3,
+    "off_street": 13,
+    "endpoint_missing": 21
+   }
+  },
+  "atl-midtown": {
+   "n": 100,
+   "valid": 0.76,
+   "valid_ci": [
+    0.668,
+    0.833
+   ],
+   "ratio_median": 1.0,
+   "ratio_mean": 1.04,
+   "main_share_mean": 0.496,
+   "n_choice": 60,
+   "followed": 0.183,
+   "followed_ci": [
+    0.106,
+    0.299
+   ],
+   "followed_valid": 0.268,
+   "main_share_choice": 0.433,
+   "kinds": {
+    "endpoint_missing": 8,
+    "off_street": 5,
+    "ok": 46,
+    "ignored_request": 30,
+    "broken": 11
+   }
+  },
+  "bcn-eixample": {
+   "n": 100,
+   "valid": 0.81,
+   "valid_ci": [
+    0.722,
+    0.875
+   ],
+   "ratio_median": 1.036,
+   "ratio_mean": 1.069,
+   "main_share_mean": 0.505,
+   "n_choice": 81,
+   "followed": 0.395,
+   "followed_ci": [
+    0.296,
+    0.504
+   ],
+   "followed_valid": 0.471,
+   "main_share_choice": 0.492,
+   "kinds": {
+    "ok": 44,
+    "endpoint_missing": 8,
+    "ignored_request": 36,
+    "broken": 7,
+    "off_street": 4,
+    "too_long": 1
+   }
+  },
+  "blr-hsr": {
+   "n": 100,
+   "valid": 0.5,
+   "valid_ci": [
+    0.404,
+    0.596
+   ],
+   "ratio_median": 1.042,
+   "ratio_mean": 1.067,
+   "main_share_mean": 0.152,
+   "n_choice": 40,
+   "followed": 0.275,
+   "followed_ci": [
+    0.161,
+    0.428
+   ],
+   "followed_valid": 0.55,
+   "main_share_choice": 0.335,
+   "kinds": {
+    "ok": 41,
+    "broken": 40,
+    "ignored_request": 9,
+    "endpoint_missing": 3,
+    "off_street": 7
+   }
+  },
+  "blr-malleshwaram": {
+   "n": 100,
+   "valid": 0.66,
+   "valid_ci": [
+    0.563,
+    0.745
+   ],
+   "ratio_median": 1.026,
+   "ratio_mean": 1.051,
+   "main_share_mean": 0.34,
+   "n_choice": 60,
+   "followed": 0.233,
+   "followed_ci": [
+    0.144,
+    0.354
+   ],
+   "followed_valid": 0.359,
+   "main_share_choice": 0.347,
+   "kinds": {
+    "ok": 41,
+    "broken": 30,
+    "ignored_request": 25,
+    "off_street": 3,
+    "endpoint_missing": 1
+   }
+  },
+  "ccu-ballygunge": {
+   "n": 100,
+   "valid": 0.48,
+   "valid_ci": [
+    0.385,
+    0.577
+   ],
+   "ratio_median": 1.018,
+   "ratio_mean": 1.04,
+   "main_share_mean": 0.219,
+   "n_choice": 44,
+   "followed": 0.136,
+   "followed_ci": [
+    0.064,
+    0.267
+   ],
+   "followed_valid": 0.333,
+   "main_share_choice": 0.282,
+   "kinds": {
+    "ignored_request": 12,
+    "off_street": 17,
+    "ok": 36,
+    "endpoint_missing": 3,
+    "broken": 32
+   }
+  },
+  "hyd-ameerpet": {
+   "n": 100,
+   "valid": 0.44,
+   "valid_ci": [
+    0.347,
+    0.538
+   ],
+   "ratio_median": 1.03,
+   "ratio_mean": 1.063,
+   "main_share_mean": 0.43,
+   "n_choice": 58,
+   "followed": 0.259,
+   "followed_ci": [
+    0.163,
+    0.384
+   ],
+   "followed_valid": 0.625,
+   "main_share_choice": 0.538,
+   "kinds": {
+    "broken": 41,
+    "ok": 35,
+    "endpoint_missing": 4,
+    "off_street": 11,
+    "ignored_request": 9
+   }
+  },
+  "nyc-eastvillage": {
+   "n": 100,
+   "valid": 0.79,
+   "valid_ci": [
+    0.7,
+    0.858
+   ],
+   "ratio_median": 1.009,
+   "ratio_mean": 1.046,
+   "main_share_mean": 0.574,
+   "n_choice": 53,
+   "followed": 0.321,
+   "followed_ci": [
+    0.211,
+    0.455
+   ],
+   "followed_valid": 0.415,
+   "main_share_choice": 0.507,
+   "kinds": {
+    "ok": 54,
+    "ignored_request": 24,
+    "broken": 10,
+    "too_long": 1,
+    "off_street": 6,
+    "endpoint_missing": 5
+   }
+  },
+  "paris-marais": {
+   "n": 100,
+   "valid": 0.68,
+   "valid_ci": [
+    0.583,
+    0.763
+   ],
+   "ratio_median": 1.024,
+   "ratio_mean": 1.076,
+   "main_share_mean": 0.231,
+   "n_choice": 46,
+   "followed": 0.196,
+   "followed_ci": [
+    0.107,
+    0.332
+   ],
+   "followed_valid": 0.333,
+   "main_share_choice": 0.339,
+   "kinds": {
+    "broken": 24,
+    "ok": 49,
+    "ignored_request": 18,
+    "endpoint_missing": 3,
+    "off_street": 5,
+    "too_long": 1
+   }
+  },
+  "phl-centercity": {
+   "n": 100,
+   "valid": 0.79,
+   "valid_ci": [
+    0.7,
+    0.858
+   ],
+   "ratio_median": 1.036,
+   "ratio_mean": 1.062,
+   "main_share_mean": 0.631,
+   "n_choice": 79,
+   "followed": 0.342,
+   "followed_ci": [
+    0.247,
+    0.452
+   ],
+   "followed_valid": 0.443,
+   "main_share_choice": 0.602,
+   "kinds": {
+    "ignored_request": 34,
+    "ok": 45,
+    "broken": 15,
+    "endpoint_missing": 5,
+    "off_street": 1
+   }
+  },
+  "pnq-shivajinagar": {
+   "n": 100,
+   "valid": 0.58,
+   "valid_ci": [
+    0.482,
+    0.672
+   ],
+   "ratio_median": 1.044,
+   "ratio_mean": 1.07,
+   "main_share_mean": 0.303,
+   "n_choice": 53,
+   "followed": 0.283,
+   "followed_ci": [
+    0.18,
+    0.416
+   ],
+   "followed_valid": 0.484,
+   "main_share_choice": 0.377,
+   "kinds": {
+    "ok": 42,
+    "ignored_request": 16,
+    "broken": 29,
+    "off_street": 9,
+    "endpoint_missing": 4
+   }
+  },
+  "sfo-mission": {
+   "n": 100,
+   "valid": 0.88,
+   "valid_ci": [
+    0.802,
+    0.93
+   ],
+   "ratio_median": 1.025,
+   "ratio_mean": 1.062,
+   "main_share_mean": 0.225,
+   "n_choice": 58,
+   "followed": 0.293,
+   "followed_ci": [
+    0.192,
+    0.42
+   ],
+   "followed_valid": 0.34,
+   "main_share_choice": 0.279,
+   "kinds": {
+    "ok": 53,
+    "broken": 8,
+    "endpoint_missing": 3,
+    "ignored_request": 33,
+    "too_long": 2,
+    "off_street": 1
+   }
+  }
+ }
+}

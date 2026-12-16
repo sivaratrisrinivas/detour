@@ -1,0 +1,84 @@
+  new: 64/1100 56s
+  new: 128/1100 111s
+  new: 192/1100 167s
+  new: 256/1100 222s
+  new: 320/1100 280s
+  new: 384/1100 337s
+  new: 448/1100 400s
+  new: 512/1100 467s
+  new: 576/1100 535s
+  new: 640/1100 598s
+  new: 704/1100 658s
+  new: 768/1100 727s
+  new: 832/1100 797s
+  new: 896/1100 864s
+  new: 960/1100 926s
+  new: 1024/1100 990s
+  new: 1088/1100 1048s
+  new: 1100/1100 1055s
+  new best-of-4: 64/1100 270s
+  new best-of-4: 128/1100 563s
+  new best-of-4: 192/1100 849s
+  new best-of-4: 256/1100 1113s
+  new best-of-4: 320/1100 1385s
+  new best-of-4: 384/1100 1681s
+  new best-of-4: 448/1100 1957s
+  new best-of-4: 512/1100 2192s
+  new best-of-4: 576/1100 2417s
+  new best-of-4: 640/1100 2634s
+  new best-of-4: 704/1100 2852s
+  new best-of-4: 768/1100 3089s
+  new best-of-4: 832/1100 3328s
+  new best-of-4: 896/1100 3561s
+  new best-of-4: 960/1100 3822s
+  new best-of-4: 1024/1100 4095s
+  new best-of-4: 1088/1100 4356s
+  new best-of-4: 1100/1100 4382s
+  old: 64/1100 13s
+  old: 128/1100 26s
+  old: 192/1100 39s
+  old: 256/1100 52s
+  old: 320/1100 65s
+  old: 384/1100 81s
+  old: 448/1100 96s
+  old: 512/1100 111s
+  old: 576/1100 127s
+  old: 640/1100 143s
+  old: 704/1100 157s
+  old: 768/1100 172s
+  old: 832/1100 189s
+  old: 896/1100 207s
+  old: 960/1100 224s
+  old: 1024/1100 240s
+  old: 1088/1100 255s
+  old: 1100/1100 258s
+  old+steer: 64/1100 30s
+  old+steer: 128/1100 61s
+  old+steer: 192/1100 91s
+  old+steer: 256/1100 119s
+  old+steer: 320/1100 149s
+  old+steer: 384/1100 180s
+  old+steer: 448/1100 210s
+  old+steer: 512/1100 241s
+  old+steer: 576/1100 269s
+  old+steer: 640/1100 297s
+  old+steer: 704/1100 327s
+  old+steer: 768/1100 358s
+  old+steer: 832/1100 387s
+  old+steer: 896/1100 415s
+  old+steer: 960/1100 443s
+  old+steer: 1024/1100 470s
+  old+steer: 1088/1100 500s
+  old+steer: 1100/1100 505s
+baseline|any           valid 1.000 followed None ratio 1.0 main share 0.254 (choice None, n=0)
+baseline|quiet         valid 1.000 followed 1.0 ratio 1.013 main share 0.086 (choice 0.12, n=468)
+baseline|main          valid 1.000 followed 1.0 ratio 1.032 main share 0.513 (choice 0.681, n=632)
+new|any                valid 0.908 followed None ratio 1.008 main share 0.262 (choice None, n=0)
+new|quiet              valid 0.869 followed 0.408 ratio 1.016 main share 0.171 (choice 0.309, n=468)
+new|main               valid 0.900 followed 0.38 ratio 1.018 main share 0.376 (choice 0.44, n=632)
+new best-of-4|any      valid 0.980 followed None ratio 1.0 main share 0.262 (choice None, n=0)
+new best-of-4|quiet    valid 0.968 followed 0.677 ratio 1.0 main share 0.141 (choice 0.236, n=468)
+new best-of-4|main     valid 0.977 followed 0.66 ratio 1.013 main share 0.428 (choice 0.534, n=632)
+old|any                valid 0.865 followed None ratio 1.0 main share 0.283 (choice None, n=0)
+old+steer|quiet        valid 0.742 followed 0.303 ratio 1.016 main share 0.188 (choice 0.351, n=468)
+old+steer|main         valid 0.670 followed 0.275 ratio 1.026 main share 0.389 (choice 0.433, n=632)

@@ -1,7 +1,15 @@
-// Cloudflare Workers static-assets deploy of web/ (no server code).
-// Headers (X-Robots-Tag) come from web/_headers.
+// Cloudflare Workers deploy of Detour: static files from web/ plus one small
+// route, POST /api/parse, that asks Workers AI (free plan, no key) to turn a
+// plain-English request into a route preference. Headers (X-Robots-Tag) for
+// static files come from web/_headers; the API sets its own.
 {
   "name": "detour",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./web" }
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI" }
 }
