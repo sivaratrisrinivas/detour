@@ -33,6 +33,14 @@ jobs:
             sleep 15
           done
           echo "::error title=API::/api/parse never answered 200"; exit 1
+      - name: Show a few raw model answers
+        run: |
+          for q in "quiet streets please" "take the main roads" "I hate traffic" "fastest way"; do
+            for plain in false true; do
+              b=$(curl -s -X POST "$SITE/api/parse" -H 'Content-Type: application/json' -d "{\"text\":\"$q\",\"debug\":true,\"plain\":$plain}")
+              echo "::notice title=raw plain=$plain $q::$b"
+            done
+          done
       - name: CORS and method checks
         run: |
           set -euo pipefail

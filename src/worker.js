@@ -72,17 +72,21 @@ export function normalise(raw) {
   return { preference: pref, in_scope: v.in_scope !== false };
 }
 
-export async function parse(env, text) {
-  const out = await env.AI.run(MODEL, {
+export async function parse(env, text, opts = {}) {
+  const input = {
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: text },
     ],
-    response_format: { type: "json_schema", json_schema: SCHEMA },
     max_tokens: 40,
     temperature: 0,
-  });
-  return normalise(out && out.response !== undefined ? out.response : out);
+  };
+  if (!opts.plain) input.response_format = { type: "json_schema", json_schema: SCHEMA };
+  const out = await env.AI.run(MODEL, input);
+  const raw = out && out.response !== undefined ? out.response : out;
+  const r = normalise(raw);
+  if (opts.debug) return { result: r, raw: JSON.stringify(raw).replace(/[^\x20-\x7e]/g, "").slice(0, 300) };
+  return r;
 }
 
 export default {
@@ -92,11 +96,13 @@ export default {
     const origin = request.headers.get("Origin") || "";
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method !== "POST") return json({ error: "use POST" }, 405, origin);
-    let text = "";
-    try { text = String((await request.json()).text || ""); } catch { return json({ error: "send JSON {text}" }, 400, origin); }
+    let text = "", body = {};
+    try { body = await request.json(); text = String(body.text || ""); } catch { return json({ error: "send JSON {text}" }, 400, origin); }
     text = text.replace(/\s+/g, " ").trim().slice(0, MAX_CHARS);
     if (!text) return json({ error: "empty request" }, 400, origin);
     try {
+      // debug: show the model's raw answer (for checking the deploy; never holds secrets).
+      if (body.debug === true) return json(await parse(env, text, { debug: true, plain: body.plain === true }), 200, origin);
       const r = await parse(env, text);
       if (!r) return json({ error: "model gave no usable answer" }, 502, origin);
       return json({ ...r, model: MODEL }, 200, origin);
