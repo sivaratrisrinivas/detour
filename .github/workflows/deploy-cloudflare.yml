@@ -88,11 +88,23 @@ jobs:
       - name: Check the visitor limit and the error log endpoint
         env:
           URL: ${{ steps.deploy.outputs.deployment-url }}
-        # Empty requests count toward the limit but never reach the model, so
-        # this costs no Workers AI usage. It uses up this runner's own
+        # After one real request, empty requests count toward the limit but
+        # never reach the model, so the rest costs no Workers AI usage. It uses up this runner's own
         # allowance for the day (runners change address between runs).
         run: |
           set -euo pipefail
+          # A new version can take a short while to reach every edge location;
+          # /api/error exists only in the new code, so wait for it first.
+          for i in $(seq 1 30); do
+            e=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/api/error" -H "Origin: $URL" -H 'Content-Type: text/plain' \
+                  -d '{"kind":"deploy_check","message":"test report from the deploy workflow"}' || echo 000)
+            [ "$e" = 204 ] && break
+            sleep 10
+          done
+          # One real request end to end (limiter, then the model): ~16 Neurons.
+          p=$(curl -s -X POST "$URL/api/parse" -H "Origin: $URL" -H 'Content-Type: application/json' -d '{"text":"quiet streets please"}')
+          echo "::notice title=Parser::$p"
+          echo "$p" | grep -q '"preference":"quiet"'
           codes=""
           for i in $(seq 1 130); do
             c=$(curl -s -o /tmp/b -w '%{http_code}' -X POST "$URL/api/parse" -H 'Content-Type: application/json' -d '{"text":""}' || echo 000)
@@ -100,11 +112,9 @@ jobs:
             [ "$c" = 429 ] && break
           done
           n400=$(echo $codes | tr ' ' '\n' | grep -c '^400$' || true)
-          echo "::notice title=Visitor limit::$n400 empty requests answered 400, then: $c $(head -c 200 /tmp/b)"
-          echo "visitor limit: $n400 x 400, then $c" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Visitor limit::1 real request, $n400 empty requests answered 400, then: $c $(head -c 200 /tmp/b)"
+          echo "visitor limit: 1 real + $n400 x 400, then $c" >> "$GITHUB_STEP_SUMMARY"
           test "$c" = 429
-          e=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/api/error" -H "Origin: $URL" -H 'Content-Type: text/plain' \
-                -d '{"kind":"deploy_check","message":"test report from the deploy workflow"}')
           x=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/api/error" -H 'Origin: https://example.com' -H 'Content-Type: text/plain' -d '{"kind":"x"}')
           echo "::notice title=Error endpoint::our origin -> $e, other origin -> $x"
           test "$e" = 204 && test "$x" = 403
