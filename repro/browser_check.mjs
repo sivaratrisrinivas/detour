@@ -40,7 +40,7 @@ for (const [name, viewport, mobile] of [["desktop", { width: 1280, height: 900 }
     if (mobile) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y);
   }
   try {
-    await page.waitForFunction(() => /steps in/.test(document.getElementById("hint").textContent), null, { timeout: 120000 });
+    await page.waitForFunction(() => /(steps|tries) in/.test(document.getElementById("hint").textContent), null, { timeout: 120000 });
   } catch (e) {
     await page.screenshot({ path: `${outDir}/${name}-timeout.png`, fullPage: true });
     console.log("TIMEOUT", name, await page.locator("#hint").innerText(), await page.locator("#verdict").innerText(), JSON.stringify(errors));

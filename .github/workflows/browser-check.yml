@@ -1,0 +1,35 @@
+name: browser-check
+# Load the live page in headless Chromium at 1280 px and 390 px, run one route,
+# save screenshots, and fail on console errors or sideways scrolling.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: page to check
+        default: https://detour.lowkey-srinivas.workers.dev/
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - env:
+          URL: ${{ inputs.url }}
+        run: |
+          mkdir -p shots
+          set -o pipefail
+          node repro/browser_check.mjs "$URL" shots | tee shots/summary.txt
+      - if: always()
+        run: |
+          for f in shots/*.txt; do while IFS= read -r l; do echo "::notice::$l"; done < "$f"; done || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots/
