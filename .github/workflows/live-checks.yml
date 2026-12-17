@@ -1,0 +1,112 @@
+name: live-checks
+# On demand: check both live sites' noindex settings, set off one test page
+# error and look for its log line, and print small screenshots into the job
+# log (so they can be read without downloading the artifact).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CF: https://detour.lowkey-srinivas.workers.dev
+      RENDER: https://detour-scpm.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Noindex header, meta tag and robots.txt on both sites
+        id: noindex
+        run: |
+          fail=0
+          for site in "$RENDER" "$CF"; do
+            echo "== $site"
+            code=$(curl -sS -o page.html -D head.txt -w '%{http_code}' "$site/")
+            echo "GET / -> $code"
+            grep -i '^x-robots-tag' head.txt || { echo "MISSING x-robots-tag on /"; fail=1; }
+            grep -i 'noindex' head.txt >/dev/null || fail=1
+            grep -o '<meta name="robots"[^>]*>' page.html || { echo "MISSING meta robots"; fail=1; }
+            curl -sS -D rhead.txt "$site/robots.txt" -o robots.txt
+            echo "robots.txt:"; cat robots.txt; echo
+            grep -qx 'Disallow: /' robots.txt || { echo "MISSING Disallow: /"; fail=1; }
+            grep -i '^x-robots-tag' rhead.txt || { echo "MISSING x-robots-tag on robots.txt"; fail=1; }
+            ahead=$(curl -sS -o /dev/null -D - "$site/app.js" | grep -i '^x-robots-tag' || true)
+            echo "app.js: ${ahead:-MISSING x-robots-tag}"
+            [ -n "$ahead" ] || fail=1
+            [ "$code" = 200 ] || fail=1
+          done
+          echo "NOINDEX_RESULT fail=$fail"
+          exit $fail
+
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+        if: always()
+
+      - name: Set off one test page error and find its log line
+        id: errorlog
+        if: always()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          marker="live-check test error ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "marker: $marker"
+          # live tail of the Worker's own console output
+          npx -y wrangler@4.173.1 tail detour --format json > tail.json 2> tail.err &
+          tailpid=$!
+          sleep 25
+          node repro/error_check.mjs "$CF/" "$marker"
+          sleep 20
+          kill $tailpid 2>/dev/null || true; sleep 2
+          echo "tail stderr (last lines):"; tail -n 5 tail.err | grep -v -i token || true
+          # print only our own log lines, never request metadata
+          found_tail=$(jq -r 'select(.logs) | .logs[] | .message[]? | tostring' tail.json 2>/dev/null | grep -F "$marker" || true)
+          echo "TAIL_MATCH: ${found_tail:-none}"
+          # stored Workers Logs (what the Observability page shows), polled for a few minutes
+          found_api=""
+          for i in $(seq 1 12); do
+            now=$(date +%s%3N); from=$((now - 3600000))
+            body=$(jq -n --arg m "$marker" --argjson from $from --argjson to $now '{
+              queryId: "live-check", view: "events", limit: 20,
+              timeframe: {from: $from, to: $to},
+              parameters: {datasets: ["cloudflare-workers"],
+                filters: [{key: "$metadata.service", operation: "eq", type: "string", value: "detour"}],
+                needle: {value: $m, isRegex: false, matchCase: true}}}')
+            curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/observability/telemetry/query" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+              --data "$body" -o obs.json -w 'query http %{http_code}\n'
+            echo "success=$(jq -c '.success' obs.json) errors=$(jq -c '[.errors[]? | {code, message}]' obs.json)"
+            found_api=$(jq -r '[.. | strings | select(contains($m))] | unique | .[]' --arg m "$marker" obs.json 2>/dev/null || true)
+            [ -n "$found_api" ] && break
+            sleep 20
+          done
+          echo "OBSERVABILITY_MATCH: ${found_api:-none}"
+          [ -n "$found_tail$found_api" ]
+
+      - name: Screenshots of both sites at 1280 and 390 px
+        id: shots
+        if: always()
+        run: |
+          fail=0
+          for pair in "cf $CF/" "render $RENDER/"; do
+            set -- $pair
+            node repro/browser_check.mjs "$2" "shots/$1" | sed "s/^/[$1] /" || fail=1
+          done
+          command -v convert >/dev/null || sudo apt-get install -y -qq imagemagick >/dev/null
+          for f in shots/*/*.png; do
+            n=$(echo "$f" | sed 's#shots/##; s#/#-#; s#\.png$##')
+            convert "$f" -resize '900x2400>' -quality 72 "shots/$n.jpg"
+            echo "IMGBEGIN $n"
+            base64 -w 3000 "shots/$n.jpg" | sed "s/^/IMG $n /"
+            echo "IMGEND $n"
+          done
+          exit $fail
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-checks
+          path: shots/
