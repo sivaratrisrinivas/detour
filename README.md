@@ -39,6 +39,23 @@ So the preference really moves the route, about half to two thirds as far as the
 
 By region (best of 4, quiet / main followed): unseen Bengaluru 76% / 64%, other Indian metros 64% / 65%, US metros 67% / 72%, Europe 69% / 56%.
 
+## What we tried, in order
+
+Each row is one experiment with its own numbers. Later rows were built because of what the row above showed.
+
+| # | experiment | result | what we did with it |
+|---|---|---|---|
+| 1 | **First version:** train on routes up to 15% longer than the shortest, against a copy trained on the shortest route only. Bengaluru-only training, 500 trips in 5 unseen areas. | Judge accepts 85.0% vs 89.2% for the shortest-only copy. Good routes still lit at step 5: 2.58 vs 2.31. | The 15% data added only a little spread and cost 4.2 points of reliability. Most of the "considers several roads" effect comes from diffusion itself. |
+| 2 | **Same first model on harder streets.** Acceptance by unseen area. | New York 92%, Paris 88%, Barcelona 87%, but Bengaluru's Malleshwaram 77% and HSR Layout 81%. | Dense lanes blur together at 15 m per pixel. Version 2 trains on more cities and tests on 11 areas instead of 5. |
+| 3 | **Preferences without retraining:** nudge the first model while denoising (subtract 3.0 from the logits of disliked pixels). | Follows 30.3% (quiet) and 27.5% (main), and breaks the route far more: 74.2% / 67.0% valid, against 86.5% for the same model with no nudge on the same 1,100 trips. | Dropped. Nudging bends the picture but tears the route. |
+| 4 | **Preferences trained in as an input**, 20,000 trips from 7 cities. | One try follows 40.8% (quiet) and 38.0% (main); 90.8% valid with "any". | Better than nudging on every number, but still ignores most requests. |
+| 5 | **Best of 4 tries**, keep the valid one that best fits the preference. | Follows 67.7% / 66.0%; 96.8% / 97.7% valid. | Shipped. The page does this. |
+| 6 | **Parser model.** Llama 3.1 8B, then Llama 3.3 70B with Cloudflare's schema-forced JSON, then JSON asked for in the prompt, against keyword rules. | 8B stopped answering (Cloudflare retired it on 2026-05-30). Schema mode: 36.1% right. Prompt JSON: 95.9%. Keywords: 66%. | Shipped Llama 3.3 70B with prompt JSON, and keywords as the fallback. |
+
+Sources: rows 1 and 2 `results/v1/eval.json` and `results/v1/eval_shortest.json` (6,000 training steps each, about 2 h 20 min on a 4-core CPU, per the README at commit 15eafc0); rows 3 to 5 `results/pref_eval.json` and `results/pref_eval.log`; row 6 `evals/parser/results.md` and commit 5f18b58.
+
+Ideas written down but not tried yet are under [What's next](#whats-next).
+
 ## Where it fails
 
 Full write-up with the failure sheet: [docs/failure-analysis.md](docs/failure-analysis.md).
@@ -48,6 +65,15 @@ Full write-up with the failure sheet: [docs/failure-analysis.md](docs/failure-an
 - **Broken routes** come next (86 quiet, 64 main on one try). They're worst in the dense lanes of Hyderabad, Kolkata and Pune, where only 79% of one-try quiet routes are valid.
 - **The fix tested:** four tries, keeping the one the judge accepts that best fits the preference. It lifts "follows" from about 40% to about 67% and validity to about 97%, for four times the compute.
 - **The parser had its own failure.** Cloudflare's schema-forced JSON mode made Llama answer "any" for nearly everything (36% right). Asking for JSON in the prompt instead gets 96% right.
+
+## Things that broke while building it
+
+Not model failures, but they changed the numbers or the code:
+
+- **The eval miscounted failures.** numpy booleans made every ignored request count as "ok". The rates were right, the failure counts weren't. Fixed in `detour/checks.py`, with a test that fails before the fix and passes after ([details](docs/failure-analysis.md#two-bugs-found-by-checking-the-checks)).
+- **The first parser model disappeared.** Cloudflare retired Llama 3.1 8B on 2026-05-30, so `/api/parse` errored until it moved to Llama 3.3 70B (commit 5f18b58).
+- **Schema-forced JSON made the parser useless** (36.1% right), as above. Fixed by asking for JSON in the prompt (commit 897072b).
+- **The post-deploy check tested the old version.** Right after a deploy, Cloudflare could still serve the previous Worker, so the request-cap check gave a wrong answer. The check now waits for the new version before testing (commit 6d83d51).
 
 ## Plain-English requests
 
@@ -98,9 +124,25 @@ Street data is in `data/osm/`. To fetch it again, run the `fetch-osm` GitHub Act
 - Train on one target route per preference, so the model has less reason to hedge.
 - More street data from Indian cities, where routes break most.
 
+## Trade-offs
+
+Choices made on purpose, what each one bought, and what it cost.
+
+- **A picture of the streets, not a street graph.** One small U-Net works on every city with no map-specific code. The cost: lanes closer than about 15 m merge, which is where routes break most (dense parts of Bengaluru, Hyderabad, Kolkata, Pune).
+- **A 64 × 64 window of 960 m.** Small enough for a 12 MB model that runs in a browser. The cost: routes are neighbourhood-scale only.
+- **The model runs in your browser, not on a server.** No GPU server to pay for, free static hosting, and the points you tap never leave your device. The cost: a large first download, speed that depends on your device, and random seeds that don't match the Python evaluation.
+- **Up to three good routes per trip in training, not one.** It teaches the model that several roads are fine. The cost: it probably taught it to hedge, the biggest cause of ignored requests.
+- **Best of 4 tries.** About 27 to 28 more points of "follows" and 7 to 10 more points of validity, for four times the compute on every request.
+- **An LLM for typed requests, with keywords behind it.** 95.9% right instead of 66%, at no cost on Cloudflare's free tier. The cost: it depends on a shared free allowance, so each visitor is capped at 120 requests a day. If the cap is hit, or the counter is down, the page falls back to keywords instead of failing.
+- **Code checks, not a judge model.** Every check is exact, cheap and repeatable. The cost: "follows" uses thresholds we chose (a choice trip is one where the preference moves the best route's main-road share by at least 0.10, and the route must make half that move), and a different line would give different percentages.
+- **CPU-only training, one run.** It kept the whole project at $0. The cost: no error bars for training noise, so gaps of a few points between models could be luck.
+- **No European city in training.** Europe is test-only, to check the model on street layouts it never saw. It is the weakest region for "main" (56% followed with best of 4).
+- **Hidden from search engines on purpose.** Both sites send `noindex` and block crawlers in `robots.txt`. It's a portfolio demo, not a public service.
+
 ## Honest limits
 
 - **Pixels, not a street graph.** Streets closer than about 15 m can touch in the picture, so a route may step between two lanes that aren't really joined.
+- **Neighbourhood-scale only.** Each map is 960 m across, so long trips across a city are out of reach.
 - **One-way rules are ignored.** These are walking-style routes, not driving directions.
 - **"Main road" means OSM's trunk, primary and secondary tags.** That is a stand-in for "busy", not traffic data.
 - **One training run, one evaluation run.** The intervals cover the sample of trips, not training noise.
@@ -108,7 +150,7 @@ Street data is in `data/osm/`. To fetch it again, run the `fetch-osm` GitHub Act
 - **The plain-English parser is capped at 120 requests per visitor per UTC day** (counted by IP address, stored only as a hash, deleted when the day ends), so one person can't use up the shared free model allowance. Past the cap, the page uses the keyword match. People behind one shared address share the cap.
 - **Page errors are logged, not alerted.** The page reports model-load and runtime failures to the Worker, which writes them to Cloudflare Workers Logs (kept 7 days). Nothing the visitor typed is sent.
 
-The first version's numbers (routes without preferences, Bengaluru-only training) are in `results/v1/`, from commit 15eafc0.
+The first version's numbers (routes without preferences, Bengaluru-only training) are in `results/v1/`, from commit 15eafc0. Experiments 1 and 2 above describe them.
 
 ## Data and licence
 
